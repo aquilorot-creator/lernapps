@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cum und ut trainieren</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2118;--red:#8b2a1f;--gold:#b8892b;--ok:#2e7d4f;--bad:#b3261e;--line:#e2d8c3}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--red);color:#fff;padding:18px 20px;text-align:center;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:1.6rem}header p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+nav{display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
+nav button,.btn{font:inherit;border:1px solid var(--red);background:#fff;color:var(--red);padding:8px 16px;border-radius:8px;cursor:pointer}
+nav button.on,.btn.primary{background:var(--red);color:#fff}
+main{max-width:860px;margin:0 auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:#efe6d0}.ind{color:#1b5e8c;font-weight:bold}.konj{color:var(--red);font-weight:bold}
+.sent{font-size:1.4rem;font-style:italic;margin:6px 0 8px;line-height:2}
+.sent mark{background:#f3e2a8;padding:0 3px;border-radius:3px;font-style:normal;font-weight:bold}
+.w{cursor:pointer;border-bottom:1px dotted var(--gold);padding:0 1px;border-radius:3px}.w:hover,.w.sel{background:#e9d9a8}
+#voc{min-height:44px;margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#f1ebdc;border-left:4px solid var(--gold);font-size:1rem;font-style:normal}
+#voc.empty{color:#8a7d66;font-size:.9rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}
+.opts button{font:inherit;padding:10px;border:2px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;text-align:left}
+.opts button:hover:not(:disabled){border-color:var(--gold)}
+.opts .right{border-color:var(--ok);background:#e6f4ea}.opts .wrong{border-color:var(--bad);background:#fce8e6}
+.fb{margin-top:12px;padding:12px;border-radius:8px;background:#f1ebdc}.fb.ok{background:#e6f4ea}.fb.no{background:#fce8e6}
+.bar{height:10px;background:#e8dfca;border-radius:6px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:var(--gold);width:0;transition:width .3s}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tag{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:10px;background:#efe6d0;margin-right:6px}
+select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line)}
+.step{font-weight:bold;margin-top:8px}.hidden{display:none}.stat{font-size:2rem;color:var(--red);font-weight:bold}
+</style></head><body>
+<header><h1>Cum und ut: mit und ohne Konjunktiv</h1><p>Lernen · Üben · Wiederholen · Wörter per Klick nachschlagen</p></header>
+<nav><button id="t1" class="on">Übersicht</button><button id="t2">Üben</button><button id="t3">Ergebnis</button></nav>
+<main>
+<section id="p1">
+<div class="card"><h2>cum – Überblick</h2>
+<table><tr><th>Typ</th><th>Modus</th><th>Übersetzung</th><th>Erkennungszeichen</th></tr>
+<tr><td>cum temporale</td><td class="ind">Indikativ</td><td>als, wenn</td><td>Gleichzeitigkeit; meist Präsens/Perfekt</td></tr>
+<tr><td>cum iterativum</td><td class="ind">Indikativ</td><td>(immer) wenn, sooft</td><td>Wiederholung; oft semper, saepe, Imperfekt/Plusquamperfekt</td></tr>
+<tr><td>cum inversum</td><td class="ind">Indikativ</td><td>da, als (plötzlich)</td><td>Hauptsatz mit vix, iam, nondum davor</td></tr>
+<tr><td>cum coincidens</td><td class="ind">Indikativ</td><td>indem, dadurch dass</td><td>beide Handlungen sind dasselbe Geschehen</td></tr>
+<tr><td>cum narrativum (historicum)</td><td class="konj">Konjunktiv</td><td>als, nachdem</td><td>Erzählung in der Vergangenheit; Konj. Impf./Plusq.</td></tr>
+<tr><td>cum causale</td><td class="konj">Konjunktiv</td><td>da, weil</td><td>Begründung; oft quippe, praesertim</td></tr>
+<tr><td>cum concessivum</td><td class="konj">Konjunktiv</td><td>obwohl</td><td>Gegensatz; oft tamen im Hauptsatz</td></tr>
+<tr><td>cum adversativum</td><td class="konj">Konjunktiv</td><td>während (dagegen)</td><td>Gegenüberstellung zweier Sachverhalte</td></tr></table></div>
+<div class="card"><h2>ut – Überblick</h2>
+<table><tr><th>Typ</th><th>Modus</th><th>Übersetzung</th><th>Erkennungszeichen</th></tr>
+<tr><td>ut comparativum</td><td class="ind">Indikativ</td><td>wie</td><td>oft ita, sic im Hauptsatz</td></tr>
+<tr><td>ut temporale</td><td class="ind">Indikativ (Perfekt)</td><td>sobald, als</td><td>oft ut primum, ut semel</td></tr>
+<tr><td>ut interrogativum</td><td class="ind">Indikativ (direkt)</td><td>wie</td><td>Frage: Ut vales?</td></tr>
+<tr><td>ut finale</td><td class="konj">Konjunktiv</td><td>damit, um … zu</td><td>Zweck; Konj. Präs./Impf.</td></tr>
+<tr><td>ut consecutivum</td><td class="konj">Konjunktiv</td><td>sodass, dass</td><td>Signalwörter: tam, tantus, ita, sic, adeo, tot</td></tr>
+<tr><td>ut completivum</td><td class="konj">Konjunktiv</td><td>dass</td><td>nach Verben des Bittens, Befehlens, Erreichens (rogare, imperare, curare)</td></tr>
+<tr><td>ut concessivum</td><td class="konj">Konjunktiv</td><td>gesetzt, dass; wenn auch</td><td>Einräumung, oft Präsens</td></tr></table></div>
+<div class="card"><h3>Merkhilfen</h3><ul>
+<li>Bei cum zählt die Frage: Ist es nur eine Zeitangabe (Indikativ) oder steckt ein Grund, ein Gegensatz oder eine Erzählung in der Vergangenheit dahinter (Konjunktiv)?</li>
+<li>Bei ut gilt: Indikativ bedeutet wie oder sobald. Alle anderen Bedeutungen verlangen den Konjunktiv.</li>
+<li>Konsekutives ut erkennen Sie am Signalwort im Hauptsatz (tam, tantus, ita), finales ut an einem Zweck („um … zu“).</li></ul>
+<button class="btn primary" onclick="show(2)">Jetzt üben</button></div>
+</section>
+<section id="p2" class="hidden">
+<div class="card"><div class="row"><div>
+<label>Auswahl: <select id="flt"><option value="all">cum und ut</option><option value="cum">nur cum</option><option value="ut">nur ut</option></select></label>
+<label><input type="checkbox" id="hint"> Hinweise anzeigen</label></div>
+<button class="btn" id="restart">Neu starten</button></div>
+<div class="bar"><div id="prog"></div></div><small id="cnt"></small></div>
+<div class="card" id="q"></div>
+</section>
+<section id="p3" class="hidden"><div class="card" id="res"></div></section>
+</main>
+<script>
+const S=[["cum", "Cum [[Romam veni]], amicum vidi.", "Als ich nach Rom kam, sah ich einen Freund.", "tem", "Indikativ Perfekt, reine Zeitangabe ohne Nebensinn.", "Zeitangabe, Gleichzeitigkeit.", "Zeitangabe, Gleichzeitigkeit."], ["cum", "[[Cum]] Cicero in senatum [[veniebat]], omnes tacebant.", "Immer wenn Cicero in den Senat kam, schwiegen alle.", "ite", "Wiederholung, daher Indikativ Imperfekt.", "Wiederholung („immer wenn“).", "Wiederholung („immer wenn“)."], ["cum", "Vix in oppidum intraveramus, [[cum]] nuntius [[venit]].", "Kaum waren wir in die Stadt eingetreten, da kam ein Bote.", "inv", "Der Hauptsatz mit vix steht vorn, der cum-Satz bringt das überraschende Ereignis.", "Hauptsatz mit vix davor.", "Hauptsatz mit vix davor."], ["cum", "[[Cum]] hoc [[dicis]], errorem tuum confiteris.", "Indem du das sagst, gestehst du deinen Irrtum ein.", "coi", "Beide Handlungen sind dasselbe Geschehen, daher Indikativ.", "Gleiche Handlung, übersetzbar mit „indem“.", "Gleiche Handlung, übersetzbar mit „indem“."], ["cum", "[[Cum]] Caesar in castra [[venisset]], milites eum laeti salutaverunt.", "Als Caesar ins Lager gekommen war, begrüßten ihn die Soldaten freudig.", "nar", "Erzählung in der Vergangenheit, Konjunktiv Plusquamperfekt.", "Erzählung, Vorzeitigkeit.", "Erzählung, Vorzeitigkeit."], ["cum", "[[Cum]] Hannibal Alpes [[superavisset]], Romani timebant.", "Als Hannibal die Alpen überquert hatte, fürchteten sich die Römer.", "nar", "Konjunktiv Plusquamperfekt in der Erzählung, deshalb cum narrativum.", "Erzählung, Vorzeitigkeit.", "Erzählung, Vorzeitigkeit."], ["cum", "[[Cum]] Marcus aeger [[esset]], domi mansit.", "Da Marcus krank war, blieb er zu Hause.", "cau", "Das Kranksein ist der Grund fürs Zuhausebleiben.", "Begründung.", "Begründung."], ["cum", "[[Cum]] multi hostes [[adessent]], tamen Romani non fugerunt.", "Obwohl viele Feinde da waren, flohen die Römer dennoch nicht.", "con", "Gegensatz, verstärkt durch tamen im Hauptsatz.", "tamen im Hauptsatz.", "tamen im Hauptsatz."], ["cum", "[[Cum]] tot libros [[legerit]], tamen nihil intellexit.", "Obwohl er so viele Bücher gelesen hat, hat er dennoch nichts verstanden.", "con", "Konjunktiv Perfekt, Einräumung mit tamen.", "tamen im Hauptsatz.", "tamen im Hauptsatz."], ["cum", "[[Cum]] Marcus diligens [[sit]], frater piger est.", "Während Marcus fleißig ist, ist sein Bruder faul.", "adv", "Gegenüberstellung zweier Personen, daher cum adversativum.", "Gegenüberstellung.", "Gegenüberstellung."], ["ut", "[[Ut]] tu [[dicis]], ita est.", "Wie du sagst, so ist es.", "com", "Mit ita im Hauptsatz vergleichend, daher Indikativ.", "ita im Hauptsatz.", "ita im Hauptsatz."], ["ut", "[[Ut]] Caesar hostes [[vidit]], signum dedit.", "Sobald Caesar die Feinde sah, gab er das Zeichen.", "utt", "Zeitlich, Indikativ Perfekt.", "Perfekt, Zeitfolge.", "Perfekt, Zeitfolge."], ["ut", "[[Ut]] primum Romam [[venit]], ad forum properavit.", "Sobald er nach Rom gekommen war, eilte er zum Forum.", "utt", "ut primum ist ein fester temporaler Ausdruck mit Indikativ Perfekt.", "ut primum.", "ut primum."], ["ut", "Milites pugnant, [[ut]] patriam [[defendant]].", "Die Soldaten kämpfen, um das Vaterland zu verteidigen.", "fin", "Zweck der Handlung, Konjunktiv Präsens.", "Zweck.", "Zweck."], ["ut", "Legatos misit, [[ut]] pacem [[peterent]].", "Er schickte Gesandte, damit sie um Frieden bitten sollten.", "fin", "Zweck, Konjunktiv Imperfekt nach Haupttempus der Vergangenheit.", "Zweck.", "Zweck."], ["ut", "[[Tanta]] tempestas erat, [[ut]] naves in portu [[manerent]].", "Es herrschte ein so großer Sturm, dass die Schiffe im Hafen blieben.", "cns", "Signalwort tanta im Hauptsatz, Konjunktiv Imperfekt.", "Signalwort tantus.", "Signalwort tantus."], ["ut", "Servus [[tam]] fortis erat, [[ut]] dominum servare [[posset]].", "Der Sklave war so stark, dass er seinen Herrn retten konnte.", "cns", "Signalwort tam, daher Folgesatz.", "Signalwort tam.", "Signalwort tam."], ["ut", "Caesar militibus imperavit, [[ut]] castra [[munirent]].", "Caesar befahl den Soldaten, das Lager zu befestigen.", "cpl", "Nach imperare steht ein ut-Satz mit Konjunktiv.", "imperare, Verb des Befehlens.", "imperare, Verb des Befehlens."], ["ut", "Cicero consulem rogavit, [[ut]] sibi auxilium [[daret]].", "Cicero bat den Konsul, ihm Hilfe zu leisten.", "cpl", "Nach rogare steht ein ut-Satz mit Konjunktiv.", "rogare, Verb des Bittens.", "rogare, Verb des Bittens."], ["ut", "[[Ut]] vires [[desint]], tamen est laudanda voluntas.", "Gesetzt, dass die Kräfte fehlen, ist der Wille dennoch zu loben.", "uco", "Einräumung mit tamen im Hauptsatz (Ovid).", "tamen, Einräumung.", "tamen, Einräumung."]];const V={"cum": "cum – (+Konj./Ind.) als, wenn, da, obwohl, während, indem", "romam": "Roma, -ae f. – Rom (Akk.)", "veni": "venire, veni, ventum – kommen (1. Sg. Perf.)", "amicum": "amicus, -i m. – Freund (Akk.)", "vidi": "videre, vidi, visum – sehen (1. Sg. Perf.)", "cicero": "Cicero, -onis m. – Cicero", "in": "in (+Akk.) – in … hinein; (+Abl.) in", "senatum": "senatus, -us m. – Senat (Akk.)", "veniebat": "venire – kommen (3. Sg. Impf.)", "omnes": "omnis, -e – alle (Nom. Pl.)", "tacebant": "tacere – schweigen (3. Pl. Impf.)", "vix": "vix – kaum", "oppidum": "oppidum, -i n. – Stadt (Akk.)", "intraveramus": "intrare – eintreten (1. Pl. Plusq.)", "nuntius": "nuntius, -i m. – Bote", "venit": "venire – kommen (3. Sg. Perf.)", "hoc": "hic, haec, hoc – dieser, diese, dieses (Akk. n.)", "dicis": "dicere, dixi, dictum – sagen (2. Sg. Präs.)", "errorem": "error, -oris m. – Irrtum (Akk.)", "tuum": "tuus, -a, -um – dein (Akk.)", "confiteris": "confiteri – gestehen, eingestehen (2. Sg. Präs., Deponens)", "caesar": "Caesar, -aris m. – Caesar", "castra": "castra, -orum n. Pl. – Lager (Akk.)", "venisset": "venire – kommen (3. Sg. Konj. Plusq.)", "milites": "miles, -itis m. – Soldat (Nom. Pl.)", "eum": "is, ea, id – er, ihn (Akk. m.)", "laeti": "laetus, -a, -um – froh (Nom. Pl.)", "salutaverunt": "salutare – begrüßen (3. Pl. Perf.)", "hannibal": "Hannibal, -alis m. – Hannibal", "alpes": "Alpes, -ium f. Pl. – die Alpen", "superavisset": "superare – überwinden, überqueren (3. Sg. Konj. Plusq.)", "romani": "Romanus, -i m. – Römer (Nom. Pl.)", "timebant": "timere – fürchten (3. Pl. Impf.)", "marcus": "Marcus, -i m. – Marcus", "aeger": "aeger, -gra, -grum – krank", "esset": "esse – sein (3. Sg. Konj. Impf.)", "domi": "domi – zu Hause (Lokativ von domus)", "mansit": "manere, mansi, mansum – bleiben (3. Sg. Perf.)", "multi": "multus, -a, -um – viel (Nom. Pl.)", "hostes": "hostis, -is m. – Feind (Nom. Pl.)", "adessent": "adesse – da sein, anwesend sein (3. Pl. Konj. Impf.)", "tamen": "tamen – dennoch", "non": "non – nicht", "fugerunt": "fugere, fugi – fliehen (3. Pl. Perf.)", "tot": "tot – so viele", "libros": "liber, -bri m. – Buch (Akk. Pl.)", "legerit": "legere, legi, lectum – lesen (3. Sg. Konj. Perf.)", "nihil": "nihil – nichts", "intellexit": "intellegere, intellexi, intellectum – verstehen (3. Sg. Perf.)", "diligens": "diligens, -ntis – sorgfältig, fleißig", "sit": "esse – sein (3. Sg. Konj. Präs.)", "frater": "frater, -tris m. – Bruder", "piger": "piger, -gra, -grum – faul", "est": "esse – sein (3. Sg. Präs.)", "ut": "ut – (+Ind.) wie, sobald; (+Konj.) damit, sodass, dass, gesetzt dass", "tu": "tu – du", "ita": "ita – so", "signum": "signum, -i n. – Zeichen", "dedit": "dare, dedi, datum – geben (3. Sg. Perf.)", "primum": "primum – zuerst; ut primum = sobald", "ad": "ad (+Akk.) – zu, bei, an", "forum": "forum, -i n. – Marktplatz, Forum (Akk.)", "properavit": "properare – eilen (3. Sg. Perf.)", "pugnant": "pugnare – kämpfen (3. Pl. Präs.)", "patriam": "patria, -ae f. – Vaterland (Akk.)", "defendant": "defendere – verteidigen (3. Pl. Konj. Präs.)", "legatos": "legatus, -i m. – Gesandter (Akk. Pl.)", "misit": "mittere, misi, missum – schicken (3. Sg. Perf.)", "pacem": "pax, pacis f. – Frieden (Akk.)", "peterent": "petere – erbitten, streben nach (3. Pl. Konj. Impf.)", "tanta": "tantus, -a, -um – so groß (Nom. f.)", "tempestas": "tempestas, -atis f. – Unwetter, Sturm", "erat": "esse – sein (3. Sg. Impf.)", "naves": "navis, -is f. – Schiff (Nom. Pl.)", "portu": "portus, -us m. – Hafen (Abl.)", "manerent": "manere – bleiben (3. Pl. Konj. Impf.)", "servus": "servus, -i m. – Sklave", "tam": "tam – so", "fortis": "fortis, -e – stark, tapfer", "dominum": "dominus, -i m. – Herr (Akk.)", "servare": "servare – retten, bewahren", "posset": "posse – können (3. Sg. Konj. Impf.)", "militibus": "miles, -itis m. – Soldat (Dat. Pl.)", "imperavit": "imperare (+Dat.) – befehlen (3. Sg. Perf.)", "munirent": "munire – befestigen (3. Pl. Konj. Impf.)", "consulem": "consul, -is m. – Konsul (Akk.)", "rogavit": "rogare – bitten (3. Sg. Perf.)", "sibi": "sibi – sich, ihm (Dat. Reflexiv)", "auxilium": "auxilium, -i n. – Hilfe", "daret": "dare – geben (3. Sg. Konj. Impf.)", "vires": "vis, vires f. – Kraft; Pl. Kräfte", "desint": "deesse – fehlen (3. Pl. Konj. Präs.)", "laudanda": "laudandus, -a, -um – zu loben (Gerundivum)", "voluntas": "voluntas, -atis f. – Wille", "vidit": "videre, vidi, visum – sehen (3. Sg. Perf.)"};
+const T={tem:["cum temporale","I","als, wenn"],ite:["cum iterativum","I","immer wenn"],inv:["cum inversum","I","da (plötzlich)"],coi:["cum coincidens","I","indem"],
+nar:["cum narrativum","K","als, nachdem"],cau:["cum causale","K","da, weil"],con:["cum concessivum","K","obwohl"],adv:["cum adversativum","K","während (dagegen)"],
+com:["ut comparativum","I","wie"],utt:["ut temporale","I","sobald"],fin:["ut finale","K","damit, um … zu"],cns:["ut consecutivum","K","sodass"],cpl:["ut completivum","K","dass"],uco:["ut concessivum","K","gesetzt, dass"]};
+const CUM=["tem","ite","inv","coi","nar","cau","con","adv"],UT=["com","utt","fin","cns","cpl","uco"];
+let Q=[],i=0,score=0,wrong=[];
+const $=id=>document.getElementById(id);
+function show(n){[1,2,3].forEach(k=>{$("p"+k).classList.toggle("hidden",k!=n);$("t"+k).classList.toggle("on",k==n)});if(n==3)result()}
+[1,2,3].forEach(k=>$("t"+k).onclick=()=>show(k));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function html(s){return s.replace(/[A-Za-z]+/g,w=>`<span class="w" onclick="look('${w.toLowerCase()}',this)">${w}</span>`).replace(/\[\[/g,"<mark>").replace(/\]\]/g,"</mark>")}
+function look(w,el){
+ document.querySelectorAll(".w.sel").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");
+ const v=$("voc");v.classList.remove("empty");v.innerHTML="<b>"+(V[w]||"Kein Eintrag vorhanden.")+"</b>";
+}
+const vocBox='<div id="voc" class="empty">Tippen Sie auf ein lateinisches Wort, um die Vokabel einzublenden.</div>';
+function start(){const f=$("flt").value;Q=shuffle(S.filter(s=>f=="all"||s[0]==f));i=0;score=0;wrong=[];render()}
+function render(){
+ if(i>=Q.length){show(3);return}
+ const s=Q[i];
+ $("prog").style.width=(i/Q.length*100)+"%";$("cnt").textContent=`Satz ${i+1} von ${Q.length} · Punkte: ${score}`;
+ $("q").innerHTML=`<span class="tag">${s[0]}</span><div class="sent">${html(s[1])}</div>${vocBox}
+ <div class="step">Schritt 1: Welcher Modus steht im Nebensatz?</div>
+ <div class="opts"><button onclick="pickMode('I')">Indikativ</button><button onclick="pickMode('K')">Konjunktiv</button></div>
+ ${$("hint").checked?`<div class="fb">Hinweis: ${s[6]}</div>`:""}`;
+}
+function pickMode(m){
+ const s=Q[i],t=T[s[3]],ok=t[1]==m;
+ const pool=(s[0]=="cum"?CUM:UT).filter(k=>T[k][1]==m);
+ const keep=$("voc").innerHTML,empty=$("voc").classList.contains("empty");
+ $("q").innerHTML=`<span class="tag">${s[0]}</span><div class="sent">${html(s[1])}</div>${vocBox}
+ <div class="fb ${ok?"ok":"no"}">Modus: ${m=="I"?"Indikativ":"Konjunktiv"} ${ok?"✔":"✘ (richtig: "+(t[1]=="I"?"Indikativ":"Konjunktiv")+")"}</div>
+ <div class="step">Schritt 2: Um welchen Typ handelt es sich?</div>
+ <div class="opts">${shuffle(pool).map(k=>`<button data-k="${k}" onclick="pickType('${k}',this,${ok})">${T[k][0]}<br><small>${T[k][2]}</small></button>`).join("")}</div><div id="fb"></div>`;
+}
+function pickType(k,btn,modeOk){
+ const s=Q[i],t=T[s[3]],ok=k==s[3];
+ document.querySelectorAll(".opts button").forEach(b=>{b.disabled=true;if(b.dataset.k==s[3])b.classList.add("right")});
+ if(!ok)btn.classList.add("wrong");
+ const full=ok&&modeOk;if(full)score++;else wrong.push(s);
+ const inPool=!!document.querySelector(".opts .right");
+ $("fb").innerHTML=`<div class="fb ${full?"ok":"no"}"><b>${full?"Richtig!":"Nicht ganz."}</b> ${t[0]} (${t[1]=="I"?"Indikativ":"Konjunktiv"}), ${t[2]}.<br>${s[4]}<br><b>Übersetzung:</b> ${s[2]}${inPool?"":`<br>Richtig wäre: ${t[0]}.`}</div>
+ <p><button class="btn primary" onclick="i++;render()">Weiter</button></p>`;
+ $("cnt").textContent=`Satz ${i+1} von ${Q.length} · Punkte: ${score}`;
+}
+function result(){
+ const p=Math.round(score/(Q.length||1)*100);
+ $("res").innerHTML=`<h2>Ergebnis</h2><div class="stat">${score} / ${Q.length} (${p} %)</div>
+ <p>${p>=90?"Ausgezeichnet!":p>=70?"Gut, mit kleinen Lücken.":"Wiederholen lohnt sich, schauen Sie in die Übersicht."}</p>
+ ${wrong.length?`<h3>Zum Wiederholen</h3>`+wrong.map(s=>`<div class="fb no"><i>${s[1].replace(/\[\[|\]\]/g,"")}</i><br>${T[s[3]][0]}: ${s[4]}</div>`).join("<br>"):"<p>Alle richtig!</p>"}
+ <p><button class="btn primary" onclick="start();show(2)">Nochmal</button> ${wrong.length?`<button class="btn" onclick="Q=shuffle(wrong.slice());wrong=[];score=0;i=0;show(2);render()">Nur Fehler üben</button>`:""}</p>`;
+}
+$("restart").onclick=start;$("flt").onchange=start;
+start();
+</script></body></html>
