@@ -9,14 +9,17 @@ canvas#wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 25px
 #pointer{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;border-right:46px solid #ffd54a;filter:drop-shadow(0 2px 4px #000)}
 #spin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;border-radius:50%;border:4px solid #ffd54a;background:#0f2a43;color:#ffd54a;font-weight:700;font-size:clamp(12px,2.6vw,20px);cursor:pointer}
 #spin:disabled{opacity:.5}
-aside{width:min(92vw,380px)}
+aside{width:min(92vw,400px)}
 .card{background:#ffffff14;border-radius:14px;padding:14px;margin-bottom:14px}
 .card h2{margin:0 0 8px;font-size:1.05rem;color:#ffd54a}
-ol,ul{margin:0;padding-left:20px}li{margin:6px 0}li small{opacity:.75;display:block}
-ul.free{list-style:none;padding:0}ul.free li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+li small{opacity:.75;display:block}
+ul.free{list-style:none;padding:0;margin:0}ul.free li{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+ul.free li span{flex:1}
+.btns{display:flex;gap:4px;flex-shrink:0}
 button.s{background:#ffd54a;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;margin:4px 4px 0 0}
 button.m{background:#ffffff26;color:#fff;border:1px solid #fff6;border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap;font-size:.8rem}
-button.m:hover{background:#e63946}button.m.back:hover{background:#2a9d8f}
+button.m:disabled{opacity:.4;cursor:default}
+button.m.fin:hover{background:#2a9d8f}button.m.sick:hover{background:#e63946}button.m.back:hover{background:#457b9d}
 #modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9}
 #modal div{background:linear-gradient(#1d3b57,#0f2a43);border:3px solid #ffd54a;border-radius:20px;padding:30px 40px;text-align:center;max-width:90vw;animation:pop .5s}
 #modal h3{font-size:clamp(28px,6vw,56px);margin:0 0 10px;color:#ffd54a}#modal p{font-size:clamp(16px,3vw,28px);margin:0 0 20px}
@@ -26,7 +29,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:10;width:100%;hei
 <h1>🎡 Glücksrad – Wer präsentiert als Nächstes?</h1>
 <div id="stage"><canvas id="wheel" width="900" height="900"></canvas><div id="pointer"></div><button id="spin">DREHEN</button></div>
 <aside>
-<div class="card"><h2>Bereits gezogen</h2><ol id="done"></ol></div>
+<div class="card"><h2>Bereits gezogen / fertig</h2><ul class="free" id="done"></ul></div>
 <div class="card"><h2>Noch im Rad</h2><ul class="free" id="left"></ul></div>
 <div class="card"><h2>Heute abwesend / krank</h2><ul class="free" id="abs"></ul></div>
 <div class="card"><button class="s" id="mute">🔊 Ton an</button><button class="s" id="reset">Zurücksetzen</button></div>
@@ -47,7 +50,7 @@ const ALL=[
 ["Max Oberwörder, Leonard Brosko","Wirtschaft (7.8)"],
 ["Lennard Orban","Kaffee und Kaffeekrise"]].map((a,i)=>({n:a[0],t:a[1],c:["#e63946","#f4a261","#2a9d8f","#457b9d","#8e44ad","#e9c46a","#06a77d","#d1495b","#3d5a80","#ee964b","#5e60ce","#43aa8b"][i%12]}));
 const COL=ALL.map(x=>x.c);
-const KEY="gluecksrad_v2";
+const KEY="gluecksrad_v3";
 let done=[],absent=[],items=[],angle=0,spinning=false,muted=false;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){done=s.done||[];absent=s.absent||[]}}catch(e){}
 function recompute(){items=ALL.filter(x=>!done.includes(x.n)&&!absent.includes(x.n))}
@@ -65,14 +68,15 @@ let fs=n>8?30:36,txt=it.n;ctx.font="bold "+fs+"px sans-serif";while(ctx.measureT
 if(ctx.measureText(txt).width>280)txt=txt.slice(0,18)+"…";ctx.fillText(txt,R-30,fs/3);ctx.restore()});
 ctx.restore();ctx.beginPath();ctx.arc(450,450,445,0,7);ctx.strokeStyle="#ffd54a";ctx.lineWidth=10;ctx.stroke();
 for(let i=0;i<24;i++){const a=i*Math.PI/12;ctx.beginPath();ctx.arc(450+445*Math.cos(a),450+445*Math.sin(a),7,0,7);ctx.fillStyle="#fff";ctx.fill()}}
-function lists(){const nm=n=>ALL.find(x=>x.n==n);
-document.getElementById('done').innerHTML=done.map(n=>`<li>${n}<small>${nm(n).t}</small></li>`).join('')||'<small>noch niemand</small>';
-document.getElementById('left').innerHTML=items.map(d=>`<li><span>${d.n}</span><button class="m" data-a="${d.n}" ${spinning?'disabled':''}>🤒 fehlt</button></li>`).join('');
-document.getElementById('abs').innerHTML=absent.map(n=>`<li><span>${n}</span><button class="m back" data-b="${n}" ${spinning?'disabled':''}>↩ wieder da</button></li>`).join('')||'<small>niemand</small>';
+function lists(){const nm=n=>ALL.find(x=>x.n==n),d=spinning?'disabled':'';
+document.getElementById('done').innerHTML=done.map((n,i)=>`<li><span>${i+1}. ${n}<small>${nm(n).t}</small></span><button class="m back" data-b="${n}" data-k="done" ${d}>↩ ins Rad</button></li>`).join('')||'<small>noch niemand</small>';
+document.getElementById('left').innerHTML=items.map(x=>`<li><span>${x.n}</span><span class="btns"><button class="m fin" data-f="${x.n}" ${d}>✔ fertig</button><button class="m sick" data-a="${x.n}" ${d}>🤒 fehlt</button></span></li>`).join('');
+document.getElementById('abs').innerHTML=absent.map(n=>`<li><span>${n}</span><button class="m back" data-b="${n}" data-k="abs" ${d}>↩ wieder da</button></li>`).join('')||'<small>niemand</small>';
 document.getElementById('spin').disabled=spinning||!items.length;
 localStorage.setItem(KEY,JSON.stringify({done,absent}))}
-document.addEventListener('click',e=>{const a=e.target.dataset.a,b=e.target.dataset.b;if(spinning)return;
-if(a){absent.push(a)}else if(b){absent=absent.filter(x=>x!=b)}else return;recompute();draw();lists()});
+document.addEventListener('click',e=>{const t=e.target.dataset;if(spinning)return;
+if(t.f)done.push(t.f);else if(t.a)absent.push(t.a);else if(t.b){if(t.k=='done')done=done.filter(x=>x!=t.b);else absent=absent.filter(x=>x!=t.b)}else return;
+recompute();draw();lists()});
 function spin(){if(spinning||!items.length)return;ac().resume();spinning=true;lists();
 const n=items.length,s=2*Math.PI/n,idx=Math.floor(Math.random()*n);
 const target=-(idx*s+s/2)+(Math.random()-.5)*s*.8;
@@ -88,7 +92,7 @@ window._w=w.n}
 document.getElementById('ok').onclick=()=>{document.getElementById('modal').style.display='none';done.push(window._w);spinning=false;recompute();draw();lists()};
 document.getElementById('spin').onclick=spin;
 document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇 Ton aus':'🔊 Ton an'};
-document.getElementById('reset').onclick=()=>{if(confirm('Alles zurücksetzen (auch Abwesende)?')){localStorage.removeItem(KEY);location.reload()}};
+document.getElementById('reset').onclick=()=>{if(confirm('Alles zurücksetzen (auch Fertige und Abwesende)?')){localStorage.removeItem(KEY);location.reload()}};
 function confetti(){const c=document.getElementById('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
 const P=Array.from({length:180},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*20,vy:Math.random()*-18-4,c:COL[Math.floor(Math.random()*COL.length)],s:6+Math.random()*6}));let k=0;
 (function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.5;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});if(k++<140)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
