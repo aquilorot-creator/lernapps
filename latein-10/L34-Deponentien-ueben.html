@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Lateinwerkstatt · Lektion 34 · Deponentien üben</title>
+<style>
+:root{--ink:#182738;--muted:#59677a;--line:#dce3eb;--red:#b6253c;--blue:#175ca9;--green:#166743;--accent:#174f55}*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:var(--ink);font:16px/1.6 system-ui,sans-serif}header{background:#162b37;color:#fff;padding:30px max(5vw,20px)}header .inner,main,footer{max-width:1000px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;font-weight:750;color:#aed4d6}h1{font:600 clamp(1.9rem,4vw,2.9rem)/1.15 Georgia,serif;margin:8px 0}header p{color:#d1dce6;margin:10px 0 0;max-width:800px}main{padding:24px 20px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 8px 30px #18273806}button,select,input{font:inherit}button,select{border:1px solid #c8d2dd;background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;min-height:44px}button{cursor:pointer}button:hover:not(:disabled){background:#eef3f7}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,td.tr:focus-visible{outline:3px solid #d58c20;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.45}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover:not(:disabled){background:#103d42}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.modes button{padding:10px 16px;font-weight:650}.modes button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+h2.task{display:flex;align-items:center;font-size:1.3rem;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;margin:0 0 12px}.instr{font-size:1.02rem;border-left:4px solid var(--accent);background:#f1f7f6;padding:10px 16px;margin:0 0 16px;border-radius:0 8px 8px 0}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}.progress{height:6px;background:#dce3eb;border-radius:8px;overflow:hidden;margin:6px 0 18px}.progress div{height:100%;background:var(--accent);transition:width .3s}
+.prompt{font:500 clamp(1.7rem,4vw,2.5rem)/1.5 Georgia,serif;margin:10px 0 6px;overflow-wrap:anywhere}.sub{color:var(--muted);font-size:.92rem}.fields{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.fields label{display:grid;gap:3px;font-size:.82rem;color:var(--muted)}.fields select{min-width:140px;color:var(--ink);font-size:1rem}
+input.ans{width:100%;max-width:420px;padding:12px 14px;font:500 1.4rem Georgia,serif;border:2px solid #bac9d5;border-radius:10px;margin-top:10px}.opts{display:grid;gap:10px;margin:14px 0}.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}.opt:hover{background:#f5f8fb}.opt input{margin-top:6px}.opt.wrong{border-color:var(--red);background:#fff0f2}.opt.right{border-color:var(--green);background:#e8f6ee}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{min-height:28px;margin-top:14px;font-size:1rem}.status.error{color:#a32036}.status.good{color:var(--green);font-weight:650}
+.fixbox,.confirmbox{border-radius:10px;padding:13px 17px;margin:12px 0}.fixbox{background:#fff6e5;border:1px solid #e8c37a}.confirmbox{background:#eef3f7;border:1px solid #b9c7d6}.confirmbox button{margin:8px 8px 0 0}
+.result{text-align:center;padding:20px 0}.result .big{font:600 3rem Georgia,serif;color:var(--accent)}details{margin:18px 0}summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}.best{font-size:.85rem;color:var(--muted);margin-top:12px}footer{padding:10px 20px 35px;font-size:.8rem;color:var(--muted)}
+.tabsec{margin:26px 0 8px}.tabsec h3{font:600 1.25rem Georgia,serif;margin:0 0 8px}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table.ft{border-collapse:collapse;width:100%;min-width:560px}table.ft caption{text-align:left;padding:8px 12px;font-size:.88rem;color:var(--muted)}table.ft th,table.ft td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}table.ft thead th{background:var(--accent);color:#fff;font-weight:650}table.ft thead th small{display:block;font-weight:400;opacity:.9}table.ft tbody th{background:#f1f7f6;white-space:nowrap}td.tr{cursor:pointer;font:500 1.05rem Georgia,serif}td.tr:hover{background:#f5f8fb}td.noex{color:var(--muted);font-size:.95rem}.de{display:block;font:400 .82rem system-ui,sans-serif;color:var(--blue);margin-top:2px}
+table.ft input{width:100%;min-width:100px;padding:7px 8px;font:500 1.05rem Georgia,serif;border:2px solid #bac9d5;border-radius:6px}table.ft input.ok{border-color:var(--green);background:#e8f6ee}table.ft input.bad{border-color:var(--red);background:#fff0f2}td.rev{background:#fff6e5}
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ex select{min-width:170px}.ex .msg{flex:1 1 100%;min-height:24px;font-size:.95rem}.ex .msg.good{color:var(--green);font-weight:650}.ex .msg.err{color:#a32036}.badge{font-size:.85rem;color:var(--muted);margin-left:auto}.badge.due{color:#8a4b00;font-weight:650}.badge.top{color:var(--green);font-weight:650}
+.tabbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}.tabbar label{display:flex;gap:8px;align-items:center}.tabbar input{width:20px;height:20px}.due{margin:8px 0 12px;font-size:.95rem}
+@media(max-width:600px){main{padding:16px 10px}.card{padding:20px 15px}.fields select{min-width:120px}}
+</style></head><body>
+<header><div class="inner"><div class="eyebrow">Lateinwerkstatt · Lektion 34</div><h1>Deponentien üben</h1><p>Passivische Form, aktivische Bedeutung: Bestimme, bilde und übersetze Formen von <i>cōnārī</i>, <i>verērī</i>, <i>largīrī</i> und <i>loquī</i>.</p></div></header>
+<main><div class="modes" id="modes" role="group" aria-label="Übungsart"></div>
+<section class="card" id="exCard" aria-label="Übung">
+<h2 class="task" id="taskTitle"></h2><div class="instr" id="instr"></div>
+<div class="topline"><span id="counter"></span><span id="score"></span></div><div class="progress" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" id="progress"><div id="bar"></div></div>
+<div id="stage"></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="fixbox" id="fix" hidden></div><div class="confirmbox" id="confirm" role="alertdialog" hidden></div>
+<div class="actions"><button class="primary" id="check">Prüfen</button><button id="solution">Richtige Lösung anzeigen</button><button class="primary" id="next" hidden>Weiter →</button></div>
+<div class="best" id="best"></div>
+</section>
+<section class="card" id="viewTab" aria-label="Tabellen üben" hidden>
+<h2 class="task">Aufgabe: Tabellen der Deponentien üben</h2>
+<div class="instr">Wähle über jeder Tabelle einen Übungsmodus, ergänze die Formen und tippe auf „Prüfen“. Tippe auf eine Form, dann erscheint die deutsche Übersetzung.</div>
+<div class="due" id="due"></div>
+<div class="tabbar"><label><input type="checkbox" id="strict"> Längenzeichen (Makra) streng prüfen</label><label><input type="checkbox" id="trToggle" checked> Übersetzung per Klick</label><button type="button" id="trAll">Übersetzungen ein/aus</button><button type="button" id="resetProg">Übungsstand zurücksetzen</button></div>
+<div id="tables"></div>
+<p class="sub" id="srLive" role="status" aria-live="polite"></p>
+</section>
+<details><summary>Merkhilfe zu den Deponentien</summary>
+<p><b>Was sind Deponentien?</b> Verben mit passivischen Formen und aktivischer Bedeutung: <i>cōnor</i> = ich versuche (nicht: ich werde versucht).</p>
+<p><b>Präsens, Imperfekt, Futur:</b> Die Formen entsprechen dem Passiv der jeweiligen Konjugation, z. B. <i>cōnātur</i>, <i>verēbātur</i>, <i>loquētur</i>. Die vollständigen Tabellen stehen im Begleitband (S. 119–120) und unter „Tabellen üben“.</p>
+<p><b>Perfekt, Plusquamperfekt:</b> Partizip (PPP) + Form von <i>esse</i>: <i>cōnātus sum</i> (ich habe versucht), <i>largītī erāmus</i> (wir hatten geschenkt), <i>locūtae essent</i> (sie hätten geredet). Das Partizip richtet sich in Kasus, Numerus und Genus nach dem Subjekt.</p>
+<p><b>Übersetzen:</b> Das Partizip Perfekt der Deponentien wird aktivisch übersetzt: <i>locūtus</i> = „gesprochen habend“, im Satz oft „nachdem er gesprochen hatte“.</p>
+<p><b>Achtung:</b> Bei Formen wie <i>largiar</i> und <i>loquar</i> sind zwei Bestimmungen möglich (Konjunktiv Präsens oder Futur I, 1. Person Singular).</p></details>
+<p class="sub">Deine Ergebnisse werden nur lokal in diesem Browser gespeichert. Die Formen folgen den Tabellen im Begleitband zu Lektion 34; die Beispielsätze und Aufgaben sind eigene Formulierungen.</p>
+</main><footer>Unterrichtsgrundlage: CURSUS – Neue Ausgabe, Lektion 34, Begleitband „1.1 Deponentien“. © C.C.Buchner Verlag, Bamberg. Enthält Bezüge auf geschütztes Unterrichtsmaterial: nur mit entsprechender Berechtigung veröffentlichen.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+const PERS=['1','2','3'],NUMS=['Singular','Plural'],TENSES=['Präsens','Imperfekt','Futur I','Perfekt','Plusquamperfekt'],MODI=['Indikativ','Konjunktiv'],GENERA=['Aktiv','Passiv','Deponens'];
+const PN=[[1,'Singular'],[2,'Singular'],[3,'Singular'],[1,'Plural'],[2,'Plural'],[3,'Plural']];
+const V=[
+{inf:'cōnārī',kj:'ā-Konj.',de:'versuchen',ppp:'cōnāt',ppa:'cōnāns',impS:'cōnāre',impP:'cōnāminī',pres:'cōnor cōnāris cōnātur cōnāmur cōnāminī cōnantur',presK:'cōner cōnēris cōnētur cōnēmur cōnēminī cōnentur',imp:'cōnābar cōnābāris cōnābātur cōnābāmur cōnābāminī cōnābantur',impK:'cōnārer cōnārēris cōnārētur cōnārēmur cōnārēminī cōnārentur',fut:'cōnābor cōnāberis cōnābitur cōnābimur cōnābiminī cōnābuntur',
+ gp:'versuche versuchst versucht versuchen versucht versuchen',gi:'versuchte versuchtest versuchte versuchten versuchtet versuchten',gpp:'versucht',ginf:'versuchen',gppa:'versuchend',gimpS:'versuche!',gimpP:'versucht!'},
+{inf:'verērī',kj:'ē-Konj.',de:'fürchten',ppp:'verit',ppa:'verēns',impS:'verēre',impP:'verēminī',pres:'vereor verēris verētur verēmur verēminī verentur',presK:'verear vereāris vereātur vereāmur vereāminī vereantur',imp:'verēbar verēbāris verēbātur verēbāmur verēbāminī verēbantur',impK:'verērer verērēris verērētur verērēmur verērēminī verērentur',fut:'verēbor verēberis verēbitur verēbimur verēbiminī verēbuntur',
+ gp:'fürchte fürchtest fürchtet fürchten fürchtet fürchten',gi:'fürchtete fürchtetest fürchtete fürchteten fürchtetet fürchteten',gpp:'gefürchtet',ginf:'fürchten',gppa:'fürchtend',gimpS:'fürchte!',gimpP:'fürchtet!'},
+{inf:'largīrī',kj:'ī-Konj.',de:'schenken',ppp:'largīt',ppa:'largiēns',impS:'largīre',impP:'largīminī',pres:'largior largīris largītur largīmur largīminī largiuntur',presK:'largiar largiāris largiātur largiāmur largiāminī largiantur',imp:'largiēbar largiēbāris largiēbātur largiēbāmur largiēbāminī largiēbantur',impK:'largīrer largīrēris largīrētur largīrēmur largīrēminī largīrentur',fut:'largiar largiēris largiētur largiēmur largiēminī largientur',
+ gp:'schenke schenkst schenkt schenken schenkt schenken',gi:'schenkte schenktest schenkte schenkten schenktet schenkten',gpp:'geschenkt',ginf:'schenken',gppa:'schenkend',gimpS:'schenke!',gimpP:'schenkt!'},
+{inf:'loquī',kj:'kons. Konj.',de:'reden',ppp:'locūt',ppa:'loquēns',impS:'loquere',impP:'loquiminī',pres:'loquor loqueris loquitur loquimur loquiminī loquuntur',presK:'loquar loquāris loquātur loquāmur loquāminī loquantur',imp:'loquēbar loquēbāris loquēbātur loquēbāmur loquēbāminī loquēbantur',impK:'loquerer loquerēris loquerētur loquerēmur loquerēminī loquerentur',fut:'loquar loquēris loquētur loquēmur loquēminī loquentur',
+ gp:'rede redest redet reden redet reden',gi:'redete redetest redete redeten redetet redeten',gpp:'geredet',ginf:'reden',gppa:'redend',gimpS:'rede!',gimpP:'redet!'}];
+const ESSE={sum:'sum es est sumus estis sunt',eram:'eram erās erat erāmus erātis erant',essem:'essem essēs esset essēmus essētis essent'};
+const split=s=>s.split(' ');
+const PPPEND={m:['us','ī'],f:['a','ae'],n:['um','a']};
+const DE_PRON=['ich','du','er/sie/es','wir','ihr','sie'];
+const HAB=split('habe hast hat haben habt haben'),HATT=split('hatte hattest hatte hatten hattet hatten'),WERD=split('werde wirst wird werden werdet werden'),WURD=split('wurde wurdest wurde wurden wurdet wurden'),BIN=split('bin bist ist sind seid sind'),WAR=split('war warst war waren wart waren');
+const A=[];
+function addForm(v,i,form,t,m,acc){const [p,n]=PN[i];A.push({form,p:String(p),n,t,m,g:'Deponens',acc:acc||[form],v});}
+const comp=(v,i,aux)=>{const num=i<3?0:1,pl=e=>v.ppp+e;return {form:pl(PPPEND.m[num])+' '+aux,acc:['m','f','n'].map(g=>pl(PPPEND[g][num])+' '+aux)};};
+for(const v of V){
+ const L=k=>split(v[k]);
+ for(let i=0;i<6;i++){
+  addForm(v,i,L('pres')[i],'Präsens','Indikativ');addForm(v,i,L('presK')[i],'Präsens','Konjunktiv');
+  addForm(v,i,L('imp')[i],'Imperfekt','Indikativ');addForm(v,i,L('impK')[i],'Imperfekt','Konjunktiv');
+  addForm(v,i,L('fut')[i],'Futur I','Indikativ');
+  for(const [t,m,aux] of [['Perfekt','Indikativ',split(ESSE.sum)[i]],['Plusquamperfekt','Indikativ',split(ESSE.eram)[i]],['Plusquamperfekt','Konjunktiv',split(ESSE.essem)[i]]]){const c=comp(v,i,aux);addForm(v,i,c.form,t,m,c.acc);}
+ }}
+const REG=[['laudat',3,'Singular','Präsens','Indikativ','Aktiv'],['laudātur',3,'Singular','Präsens','Indikativ','Passiv'],['monēbat',3,'Singular','Imperfekt','Indikativ','Aktiv'],['monēbātur',3,'Singular','Imperfekt','Indikativ','Passiv'],['vocāminī',2,'Plural','Präsens','Indikativ','Passiv'],['vocātis',2,'Plural','Präsens','Indikativ','Aktiv'],['mittuntur',3,'Plural','Präsens','Indikativ','Passiv'],['mittēbant',3,'Plural','Imperfekt','Indikativ','Aktiv'],['laudābimur',1,'Plural','Futur I','Indikativ','Passiv'],['laudābimus',1,'Plural','Futur I','Indikativ','Aktiv'],['vocātus est',3,'Singular','Perfekt','Indikativ','Passiv'],['vocāvit',3,'Singular','Perfekt','Indikativ','Aktiv'],['monitī erant',3,'Plural','Plusquamperfekt','Indikativ','Passiv'],['monuerant',3,'Plural','Plusquamperfekt','Indikativ','Aktiv']].map(r=>({form:r[0],p:String(r[1]),n:r[2],t:r[3],m:r[4],g:r[5],reg:true}));
+const solsFor=form=>[...A.filter(a=>a.form===form),...REG.filter(a=>a.form===form)];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const labelSol=s=>`${s.form}: ${s.p}. Person ${s.n}, ${s.t}, ${s.m}, ${s.g}`;
+function deActive(v,i,t){const f=DE_PRON[i];
+ if(t==='Präsens')return `${f} ${split(v.gp)[i]}`;if(t==='Imperfekt')return `${f} ${split(v.gi)[i]}`;
+ if(t==='Futur I')return `${f} ${WERD[i]} ${v.ginf}`;if(t==='Perfekt')return `${f} ${HAB[i]} ${v.gpp}`;return `${f} ${HATT[i]} ${v.gpp}`;}
+function dePassive(v,i,t){const f=DE_PRON[i];
+ if(t==='Präsens')return `${f} ${WERD[i]} ${v.gpp}`;if(t==='Imperfekt')return `${f} ${WURD[i]} ${v.gpp}`;
+ if(t==='Futur I')return `${f} ${WERD[i]} ${v.gpp} werden`;if(t==='Perfekt')return `${f} ${BIN[i]} ${v.gpp} worden`;return `${f} ${WAR[i]} ${v.gpp} worden`;}
+const SENT=[
+['Carolus linguīs peregrīnīs ūtitur.','Karl benutzt fremde Sprachen.',['Karl wird von fremden Sprachen benutzt.','Karl benutzte fremde Sprachen.']],
+['Carolus magistrōs venerātus est.','Karl hat die Lehrer verehrt.',['Karl ist von den Lehrern verehrt worden.','Karl wurde von den Lehrern verehrt.']],
+['Rēx linguam Graecam loquēbātur.','Der König sprach die griechische Sprache.',['Die griechische Sprache wurde vom König gesprochen.','Der König wird die griechische Sprache sprechen.']],
+['Carolus scrībere cōnātus est.','Karl hat versucht zu schreiben.',['Karl ist zu schreiben versucht worden.','Karl versucht zu schreiben.']],
+['Rēx ecclēsiae pecūniam largītus est.','Der König hat der Kirche Geld geschenkt.',['Der Kirche wurde vom König Geld geschenkt.','Der König schenkt der Kirche Geld.']],
+['Cum Carolus locūtus esset, magistrī tacēbant.','Als Karl gesprochen hatte, schwiegen die Lehrer.',['Als zu Karl gesprochen worden war, schwiegen die Lehrer.','Weil Karl spricht, schweigen die Lehrer.']]];
+const MODES={
+ bestimmen:{name:'Formen bestimmen',title:'Aufgabe: Form bestimmen',instr:'Bestimme die angezeigte Form nach Person, Numerus, Tempus, Modus und Genus. Deponentien bestimmst du als „Deponens“. Zwischendurch stehen normale Verben: Dort wählst du Aktiv oder Passiv.',n:10},
+ bilden:{name:'Formen bilden',title:'Aufgabe: Form bilden',instr:'Schreibe die verlangte lateinische Form. Längenzeichen (Makra) musst du nicht setzen. Bei Perfekt und Plusquamperfekt schreibst du Partizip und Form von esse; das Geschlecht des Partizips ist frei.',n:10},
+ uebersetzen:{name:'Formen übersetzen',title:'Aufgabe: Form übersetzen',instr:'Wähle die richtige deutsche Übersetzung der Form. Achtung: Deponentien haben aktivische Bedeutung. Die Passivübersetzung ist eine Falle.',n:10},
+ saetze:{name:'Sätze übersetzen',title:'Aufgabe: Satz übersetzen',instr:'Wähle die richtige Übersetzung des Satzes. Prüfe Tempus und aktivische Bedeutung der Deponentien.',n:6}};
+const GOOD=['Richtig! Sehr gut.','Genau so! Stark gemacht.','Prima, das stimmt.','Ausgezeichnet!','Perfekt, weiter so!','Sauber gelöst!'];
+const FIELD={Person:'p',Numerus:'n',Tempus:'t',Modus:'m',Genus:'g'};
+let mode='bestimmen',items=[],idx=0,score=0,solved=false,helped=false,wrongs=0,item=null;
+const KEY='lateinwerkstatt-l34-deponentien-v1';let store={best:{}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.best)store=s;}catch(e){}
+const saveStore=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+function makeItems(m){const n=MODES[m].n;
+ if(m==='bestimmen'){const dep=shuffle(A).slice(0,7),reg=shuffle(REG).slice(0,3);return shuffle([...dep,...reg]).map(a=>({kind:'bestimmen',form:a.form,sols:solsFor(a.form)}));}
+ if(m==='bilden'){return shuffle(A).slice(0,n).map(a=>({kind:'bilden',a,accepted:A.filter(b=>b.v===a.v&&b.p===a.p&&b.n===a.n&&b.t===a.t&&b.m===a.m).flatMap(b=>b.acc).map(norm),shown:A.filter(b=>b.v===a.v&&b.p===a.p&&b.n===a.n&&b.t===a.t&&b.m===a.m).map(b=>b.form)}));}
+ if(m==='uebersetzen'){const pool=A.filter(a=>a.m==='Indikativ');return shuffle(pool).slice(0,n).map(a=>{const i=PN.findIndex(x=>String(x[0])===a.p&&x[1]===a.n),v=a.v;const right=deActive(v,i,a.t);const trap=dePassive(v,i,a.t);const others=new Set([right,trap]);const cand=[];
+   const oi=(i+1+Math.floor(Math.random()*5))%6;cand.push(deActive(v,oi,a.t));
+   const ot=rnd(TENSES.filter(t=>t!==a.t));cand.push(deActive(v,i,ot));
+   const opts=[right,trap];for(const c of shuffle(cand)){if(!others.has(c)&&!opts.includes(c)&&opts.length<4)opts.push(c);}
+   const o=shuffle(opts);return {kind:'mc',prompt:a.form,sub:`${v.inf} · „${v.de}“`,options:o,correct:o.indexOf(right),explain:`${a.form} = ${right} (Deponens: aktivische Bedeutung).`};});}
+ return shuffle(SENT).slice(0,n).map(s=>{const o=shuffle([s[1],...s[2]]);return {kind:'mc',prompt:s[0],sub:'',options:o,correct:o.indexOf(s[1]),explain:`${s[0]} = ${s[1]}`};});}
+function setView(tab){$('exCard').hidden=tab;$('viewTab').hidden=!tab;}
+function start(m){mode=m;setView(false);items=makeItems(m);idx=0;score=0;showItem();renderModes();}
+function showTab(){mode='tabellen';setView(true);renderModes();}
+function renderModes(){const box=$('modes');box.replaceChildren();for(const k of Object.keys(MODES)){const b=document.createElement('button');b.type='button';b.textContent=MODES[k].name;b.setAttribute('aria-pressed',String(k===mode));b.onclick=()=>start(k);box.append(b);}
+ const tb=document.createElement('button');tb.type='button';tb.id='tabBtn';tb.textContent='Tabellen üben';tb.setAttribute('aria-pressed',String(mode==='tabellen'));tb.onclick=showTab;box.append(tb);
+ if(mode==='tabellen')return;
+ const best=store.best[mode];$('best').textContent=best?`Bestes Ergebnis in dieser Übung: ${best.score} von ${best.total}`:'';$('taskTitle').textContent=MODES[mode].title;$('instr').textContent=MODES[mode].instr;}
+function sel(label,values,id){const l=document.createElement('label');l.textContent=label;const s=document.createElement('select');s.id=id;s.setAttribute('aria-label',label);s.append(new Option('Bitte wählen',''));for(const v of values)s.append(new Option(label==='Person'?v+'. Person':v,v));l.append(s);return l;}
+function showItem(){item=items[idx];solved=false;helped=false;wrongs=0;$('status').textContent='';$('status').className='status';$('fix').hidden=true;$('confirm').hidden=true;$('check').hidden=false;$('check').disabled=false;$('solution').hidden=false;$('next').hidden=true;
+ $('counter').textContent=`Aufgabe ${idx+1} von ${items.length}`;$('score').textContent=`Richtig ohne Hilfe: ${score}`;$('bar').style.width=100*idx/items.length+'%';$('progress').setAttribute('aria-valuenow',idx);$('progress').setAttribute('aria-valuemax',items.length);
+ const st=$('stage');st.replaceChildren();const p=document.createElement('div');p.className='prompt';
+ if(item.kind==='bestimmen'){p.textContent=item.form;st.append(p);const f=document.createElement('div');f.className='fields';f.append(sel('Person',PERS,'f_p'),sel('Numerus',NUMS,'f_n'),sel('Tempus',TENSES,'f_t'),sel('Modus',MODI,'f_m'),sel('Genus',GENERA,'f_g'));st.append(f);}
+ else if(item.kind==='bilden'){const a=item.a;p.textContent=a.v.inf;st.append(p);const d=document.createElement('div');d.className='sub';d.textContent=`„${a.v.de}“ · ${a.p}. Person ${a.n} · ${a.t} · ${a.m} · Deponens`;st.append(d);const i=document.createElement('input');i.className='ans';i.id='ans';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.setAttribute('aria-label','Lateinische Form');i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doCheck();}};st.append(i);i.focus();}
+ else{p.textContent=item.prompt;st.append(p);if(item.sub){const d=document.createElement('div');d.className='sub';d.textContent=item.sub;st.append(d);}const o=document.createElement('div');o.className='opts';o.id='opts';item.options.forEach((t,k)=>{const l=document.createElement('label');l.className='opt';const r=document.createElement('input');r.type='radio';r.name='o';r.value=k;l.append(r,document.createTextNode(t));o.append(l);});st.append(o);}}
+function ok(){solved=true;if(!helped&&wrongs===0)score++;
+ $('status').className='status good';$('status').textContent='✔ '+rnd(GOOD)+(helped?'':(wrongs?' Beim zweiten Versuch richtig – gut drangeblieben!':''));$('check').hidden=true;$('solution').hidden=true;$('fix').hidden=true;$('next').hidden=false;$('score').textContent=`Richtig ohne Hilfe: ${score}`;$('next').focus();}
+function wrong(msg){wrongs++;$('status').className='status error';$('status').textContent=msg;}
+function doCheck(){if(solved)return;
+ if(item.kind==='bestimmen'){const v={p:$('f_p').value,n:$('f_n').value,t:$('f_t').value,m:$('f_m').value,g:$('f_g').value};if(Object.values(v).some(x=>!x)){$('status').className='status error';$('status').textContent='Bitte wähle zuerst alle fünf Felder aus.';return;}
+  if(item.sols.some(s=>s.p===v.p&&s.n===v.n&&s.t===v.t&&s.m===v.m&&s.g===v.g))return ok();
+  const best=item.sols.map(s=>Object.entries(FIELD).filter(([k,f])=>s[f]!==v[f]).map(([k])=>k)).sort((a,b)=>a.length-b.length)[0];
+  wrong(best.length===1?`Fast! Überprüfe das Feld: ${best[0]}.`:`Noch nicht richtig. Überprüfe: ${best.join(', ')}.`);}
+ else if(item.kind==='bilden'){const v=norm($('ans').value);if(!v){$('status').className='status error';$('status').textContent='Bitte gib eine Form ein.';return;}
+  if(item.accepted.includes(v))return ok();const first=item.shown[0].slice(0,3);wrong(wrongs>=1?`Noch nicht richtig. Tipp: Die Form beginnt mit „${first}…“.`:'Noch nicht richtig. Achte auf Stamm, Tempuszeichen und Endung.');}
+ else{const r=document.querySelector('input[name=o]:checked');if(!r){$('status').className='status error';$('status').textContent='Bitte wähle eine Übersetzung aus.';return;}
+  const k=Number(r.value),labels=document.querySelectorAll('.opt');if(k===item.correct){labels[k].classList.add('right');labels.forEach(l=>l.querySelector('input').disabled=true);return ok();}
+  labels[k].classList.add('wrong');r.disabled=true;wrong('Das ist nicht richtig. Denk daran: Deponentien haben passivische Form, aber aktivische Bedeutung.');}}
+function solutionText(){if(item.kind==='bestimmen')return item.sols.map(labelSol).join('  –  oder:  ');if(item.kind==='bilden')return `Richtig wäre: ${[...new Set(item.shown)].join(' / ')}`;return item.explain;}
+function revealSolution(){helped=true;$('confirm').hidden=true;const f=$('fix');f.hidden=false;f.textContent=solutionText();$('status').textContent='';$('status').className='status';
+ if(item.kind==='mc'){const labels=document.querySelectorAll('.opt');labels[item.correct].classList.add('right');}
+ $('check').hidden=true;$('solution').hidden=true;$('next').hidden=false;solved=true;}
+function askSolution(){const box=$('confirm');if(!box.hidden)return;box.hidden=false;box.replaceChildren();const q=document.createElement('div');q.innerHTML='<strong>Sicherheitsfrage:</strong> Musst du die Lösung wirklich sehen? Ein eigener Versuch bringt mehr als das Nachlesen.';const y=document.createElement('button');y.type='button';y.textContent='Ja, ich brauche sie jetzt';const n=document.createElement('button');n.type='button';n.className='primary';n.textContent='Nein, ich versuche es weiter';y.onclick=revealSolution;n.onclick=()=>{box.hidden=true;const t=document.getElementById('ans')||document.getElementById('f_p')||document.querySelector('input[name=o]');if(t)t.focus();$('status').className='status good';$('status').textContent='Gute Entscheidung – weiter so!';};box.append(q,y,n);n.focus();}
+function finish(){const total=items.length,pct=score/total;$('bar').style.width='100%';const st=$('stage');st.replaceChildren();const r=document.createElement('div');r.className='result';const big=document.createElement('div');big.className='big';big.textContent=`${score} von ${total}`;const msg=document.createElement('p');msg.textContent=pct>=0.9?'Hervorragend! Die Deponentien sitzen.':pct>=0.7?'Sehr gut gemacht! Noch eine Runde festigt es.':pct>=0.5?'Gut gemacht – mit einer weiteren Runde wirst du sicherer.':'Ein guter Anfang! Schau in die Merkhilfe und versuche es noch einmal.';const again=document.createElement('button');again.className='primary';again.id='again';again.textContent='Neue Runde';again.onclick=()=>start(mode);r.append(big,msg,again);st.append(r);
+ ['check','solution','next'].forEach(i=>$(i).hidden=true);$('fix').hidden=true;$('confirm').hidden=true;$('status').textContent='';$('counter').textContent='Runde beendet';
+ const b=store.best[mode];if(!b||score>b.score){store.best[mode]={score,total};saveStore();}renderModes();}
+$('check').onclick=doCheck;$('solution').onclick=askSolution;$('next').onclick=()=>{idx++;if(idx>=items.length)finish();else showItem();};
+
+/* ---------- Übbare Tabellen (Stil wie Grammaticus) ---------- */
+const ROWL=['1. Sg.','2. Sg.','3. Sg.','1. Pl.','2. Pl.','3. Pl.'];
+const conj=(title,f,de)=>({title,head:'Person',rows:ROWL.map((r,i)=>({label:r,cells:V.map(v=>{const x=f(v,i);return {t:x.form||x,acc:x.acc,de:de?de(v,i):null};})}))});
+const TABS=[
+ conj('Präsens Indikativ (passivische Form, aktivische Bedeutung)',(v,i)=>split(v.pres)[i],(v,i)=>deActive(v,i,'Präsens')),
+ conj('Präsens Konjunktiv',(v,i)=>split(v.presK)[i],null),
+ conj('Imperfekt Indikativ',(v,i)=>split(v.imp)[i],(v,i)=>deActive(v,i,'Imperfekt')),
+ conj('Imperfekt Konjunktiv',(v,i)=>split(v.impK)[i],null),
+ conj('Futur I Indikativ',(v,i)=>split(v.fut)[i],(v,i)=>deActive(v,i,'Futur I')),
+ conj('Perfekt Indikativ (PPP + sum, Partizip nach dem Subjekt)',(v,i)=>comp(v,i,split(ESSE.sum)[i]),(v,i)=>deActive(v,i,'Perfekt')),
+ conj('Plusquamperfekt Indikativ (PPP + eram)',(v,i)=>comp(v,i,split(ESSE.eram)[i]),(v,i)=>deActive(v,i,'Plusquamperfekt')),
+ conj('Plusquamperfekt Konjunktiv (PPP + essem)',(v,i)=>comp(v,i,split(ESSE.essem)[i]),null),
+ {title:'Infinitiv, Partizip und Imperativ',head:'Form',rows:[
+  {label:'Infinitiv Präsens',cells:V.map(v=>({t:v.inf,de:v.ginf}))},
+  {label:'Perfekt 1. Sg.',cells:V.map(v=>{const c=comp(v,0,'sum');return {t:c.form,acc:c.acc,de:'ich habe '+v.gpp};})},
+  {label:'PPA (Nom. Sg.)',cells:V.map(v=>({t:v.ppa,de:v.gppa}))},
+  {label:'PPP (aktivische Bedeutung)',cells:V.map(v=>({t:v.ppp+'us',acc:['m','f','n'].map(g=>v.ppp+PPPEND[g][0]),de:v.gpp+' habend'}))},
+  {label:'Imperativ Sg.',cells:V.map(v=>({t:v.impS+'!',de:v.gimpS}))},
+  {label:'Imperativ Pl.',cells:V.map(v=>({t:v.impP+'!',de:v.gimpP}))},
+  {label:'Bedeutung',noex:true,cells:V.map(v=>({t:v.de}))}]}];
+const TKEY='lateinwerkstatt-l34-deponentien-tabellen-v1';let TL={};try{TL=JSON.parse(localStorage.getItem(TKEY))||{};}catch(e){}
+const tsave=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TL));}catch(e){}};
+const strict=$('strict');
+const nrm=s=>{s=s.normalize('NFC').toLowerCase().replace(/[!?.,;…]/g,'').replace(/\s+/g,' ').trim();if(!strict.checked)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s;};
+const DAY=86400000,IV=[0,1,3,7,14];
+function tstatus(r){if(!r)return{txt:'noch nicht geübt',cls:''};const lv=r.lv||0,due=(r.last||0)+IV[Math.min(lv,4)]*DAY;if(Date.now()>=due)return{txt:'Stufe '+lv+'/4 · jetzt fällig',cls:'due'};const d=Math.ceil((due-Date.now())/DAY);return{txt:'Stufe '+lv+'/4 · nächste Wiederholung in '+d+' Tg.',cls:lv>=4?'top':''};}
+const tinfo=[];
+function announce(t){const l=$('srLive');l.textContent='';setTimeout(()=>{l.textContent=t;},40);}
+function flip(td){const s=td.querySelector('.de');if(s){s.remove();return;}if(td.querySelector('input')||!td.dataset.de)return;const sp=document.createElement('span');sp.className='de';sp.textContent=td.dataset.de;td.append(sp);announce(td.dataset.o+': '+td.dataset.de);}
+function buildTable(tab,ti){
+ const id='dep#'+ti,sec=document.createElement('div');sec.className='tabsec';const h=document.createElement('h3');h.textContent=tab.title;sec.append(h);
+ const bar=document.createElement('div');bar.className='ex';
+ bar.innerHTML='<select class="mode" aria-label="Übungsmodus"><option value="view">Nur ansehen</option><option value="gap">Lücken (leicht)</option><option value="gap2">Lücken (schwer)</option><option value="col">Spalte auswendig</option><option value="row">Zeile auswendig</option><option value="all">Alles abfragen</option></select><select class="target" hidden aria-label="Auswahl"></select><button type="button" class="chk">Prüfen</button><button type="button" class="sol">Lösung</button><button type="button" class="neu">Neu mischen</button><span class="badge"></span><span class="msg" role="status"></span><div class="confirmbox" hidden style="flex:1 1 100%"></div>';
+ sec.append(bar);
+ const wrap=document.createElement('div');wrap.className='tw';const tb=document.createElement('table');tb.className='ft';
+ const cap=document.createElement('caption');cap.textContent=tab.title;tb.append(cap);
+ const th=document.createElement('thead'),hr=document.createElement('tr');const c0=document.createElement('th');c0.textContent=tab.head;hr.append(c0);
+ V.forEach(v=>{const c=document.createElement('th');c.innerHTML=v.inf+'<small>'+v.kj+'</small>';hr.append(c);});th.append(hr);tb.append(th);
+ const tbody=document.createElement('tbody'),cells=[];
+ tab.rows.forEach((r,ri)=>{const tr=document.createElement('tr');const rh=document.createElement('th');rh.textContent=r.label;tr.append(rh);
+  r.cells.forEach((c,ci)=>{const td=document.createElement('td');td.textContent=c.t;td.dataset.o=c.t;td.dataset.acc=JSON.stringify(c.acc||[c.t]);if(r.noex)td.className='noex';else{cells.push({c:td,ri,ci,rh:r.label});if(c.de){td.className='tr';td.dataset.de=c.de;td.tabIndex=0;td.title='Übersetzung ein-/ausblenden (Enter)';}else td.className='';}tr.append(td);});tbody.append(tr);});
+ tb.append(tbody);wrap.append(tb);sec.append(wrap);$('tables').append(sec);
+ const mode=bar.querySelector('.mode'),tg=bar.querySelector('.target'),msg=bar.querySelector('.msg'),badge=bar.querySelector('.badge'),cb=bar.querySelector('.confirmbox');let inputs=[];
+ const paintBadge=()=>{const s=tstatus(TL[id]);badge.textContent=s.txt;badge.className='badge '+s.cls;};
+ const reset=()=>{cells.forEach(o=>{o.c.textContent=o.c.dataset.o;o.c.classList.remove('rev');});inputs=[];msg.textContent='';msg.className='msg';cb.hidden=true;};
+ function fillTarget(){tg.innerHTML='';const seen={};
+  if(mode.value==='col'){cells.forEach(o=>{if(!seen[o.ci]){seen[o.ci]=1;const op=document.createElement('option');op.value=o.ci;op.textContent='Spalte: '+V[o.ci].inf;tg.append(op);}});tg.hidden=false;}
+  else if(mode.value==='row'){cells.forEach(o=>{if(!seen[o.ri]){seen[o.ri]=1;const op=document.createElement('option');op.value=o.ri;op.textContent='Zeile: '+o.rh;tg.append(op);}});tg.hidden=false;}
+  else tg.hidden=true;}
+ function build(){reset();const m=mode.value;if(m==='view')return;let pick=[];
+  if(m==='gap')pick=shuffle(cells).slice(0,Math.max(2,Math.round(cells.length*0.3)));
+  else if(m==='gap2')pick=shuffle(cells).slice(0,Math.max(3,Math.round(cells.length*0.7)));
+  else if(m==='col')pick=cells.filter(o=>String(o.ci)===tg.value);
+  else if(m==='row')pick=cells.filter(o=>String(o.ri)===tg.value);
+  else pick=cells.slice();
+  pick.forEach(o=>{const inp=document.createElement('input');inp.type='text';inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label','Form ergänzen');o.c.textContent='';o.c.append(inp);inputs.push({i:inp,o});});
+  msg.textContent=pick.length+' Felder – ergänze und tippe auf „Prüfen“.';}
+ mode.onchange=()=>{fillTarget();build();};tg.onchange=build;bar.querySelector('.neu').onclick=build;
+ const showSol=()=>{inputs.forEach(x=>{x.o.c.textContent=x.o.c.dataset.o;x.o.c.classList.add('rev');});inputs=[];cb.hidden=true;msg.className='msg';msg.textContent='Lösung angezeigt. Nochmal versuchen: „Neu mischen“.';};
+ bar.querySelector('.sol').onclick=()=>{if(!inputs.length)return;cb.hidden=false;cb.replaceChildren();const q=document.createElement('div');q.innerHTML='<strong>Sicherheitsfrage:</strong> Musst du die Lösung wirklich sehen?';const y=document.createElement('button');y.type='button';y.textContent='Ja, zeigen';const n=document.createElement('button');n.type='button';n.className='primary';n.textContent='Nein, weiter üben';y.onclick=showSol;n.onclick=()=>{cb.hidden=true;msg.className='msg good';msg.textContent='Gute Entscheidung – weiter so!';const f=inputs[0]&&inputs[0].i;if(f)f.focus();};cb.append(q,y,n);};
+ bar.querySelector('.chk').onclick=()=>{if(!inputs.length){msg.className='msg err';msg.textContent='Wähle zuerst einen Übungsmodus.';return;}
+  let okc=0,empty=0;inputs.forEach(x=>{const v=x.i.value;if(!v.trim()){empty++;x.i.className='bad';return;}const acc=JSON.parse(x.o.c.dataset.acc).map(nrm);const good=acc.includes(nrm(v));x.i.className=good?'ok':'bad';if(good)okc++;});
+  const n=inputs.length,pct=okc/n;msg.className='msg '+(pct===1?'good':'err');msg.textContent=okc+' von '+n+' richtig'+(empty?' ('+empty+' leer)':'')+(pct===1?' – '+rnd(GOOD).replace('Richtig! ',''):pct>=0.7?' – gut, fast geschafft!':'');
+  const r=TL[id]||{lv:0,last:0,tries:0,best:0};r.tries++;r.best=Math.max(r.best,Math.round(pct*100));if(pct>=0.9&&n>=4)r.lv=Math.min(4,(r.lv||0)+1);else if(pct<0.6)r.lv=Math.max(0,(r.lv||0)-1);r.last=Date.now();TL[id]=r;tsave();paintBadge();updateDue();};
+ tinfo.push({id,bar,sec});paintBadge();}
+TABS.forEach(buildTable);
+function updateDue(){const el=$('due');let done=0,due=0,first=null;tinfo.forEach(x=>{const r=TL[x.id];if(r){done++;if(tstatus(r).cls==='due'){due++;if(!first)first=x;}}});el.textContent='Übungsstand: '+done+' von '+tinfo.length+' Tabellen geübt · '+due+' zur Wiederholung fällig. ';
+ if(first){const b=document.createElement('button');b.type='button';b.textContent='Zur nächsten fälligen Tabelle';b.onclick=()=>first.sec.scrollIntoView({block:'center'});el.append(b);}}
+updateDue();
+$('tables').addEventListener('click',e=>{const td=e.target.closest('td.tr');if(td&&$('trToggle').checked)flip(td);});
+$('tables').addEventListener('keydown',e=>{const td=e.target;if(!td.matches||!td.matches('td.tr'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if($('trToggle').checked)flip(td);}else if(e.key==='Escape'){const s=td.querySelector('.de');if(s)s.remove();}});
+$('trToggle').onchange=()=>{if(!$('trToggle').checked)document.querySelectorAll('#tables .de').forEach(x=>x.remove());};
+$('trAll').onclick=()=>{const tds=[...document.querySelectorAll('#tables td.tr')];const any=tds.some(t=>t.querySelector('.de'));tds.forEach(t=>{const s=t.querySelector('.de');if(any){if(s)s.remove();}else flip(t);});announce(any?'Übersetzungen ausgeblendet':'Übersetzungen eingeblendet');};
+$('resetProg').onclick=()=>{if(confirm('Den gesamten Übungsstand der Tabellen auf diesem Gerät löschen?')){TL={};try{localStorage.removeItem(TKEY);}catch(e){}location.reload();}};
+window.__t={get item(){return item;},get score(){return score;},get solved(){return solved;},A,REG,solsFor,TABS,tinfo,get TL(){return TL;}};
+renderModes();start('bestimmen');
+</script></body></html>
