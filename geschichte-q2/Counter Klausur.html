@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown</title>
+<style>
+:root{--bg:#0f172a;--fg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font-family:Segoe UI,Arial,sans-serif;transition:background .5s}
+body.warn{--bg:#78350f}body.end{--bg:#991b1b;animation:blink 1s infinite}
+@keyframes blink{50%{background:#450a0a}}
+#clock{position:fixed;top:2vh;right:3vw;font-size:5vw;font-weight:600;font-variant-numeric:tabular-nums;opacity:.9}
+#title{font-size:3vw;opacity:.8}
+#info{font-size:2.6vw;opacity:.75;margin-bottom:1vh;font-variant-numeric:tabular-nums}
+#time{font-size:24vw;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+#bar{width:80vw;height:2vh;background:#ffffff30;border-radius:1vh;margin-top:4vh;overflow:hidden}
+#fill{height:100%;width:100%;background:#22c55e;transition:width .3s linear}
+#ctl{margin-top:5vh;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;transition:opacity .4s;font-size:18px}
+body.hide #ctl{opacity:0}
+input,button{font-size:20px;padding:10px 14px;border-radius:8px;border:0}
+input{width:100px;text-align:center}input.t{width:220px}input.h{width:130px}
+button{background:#3b82f6;color:#fff;cursor:pointer}button.g{background:#475569}
+</style></head><body>
+<div id="clock">--:--:--</div>
+<div id="title">Arbeitszeit</div>
+<div id="info"></div>
+<div id="time">10:00</div>
+<div id="bar"><div id="fill"></div></div>
+<div id="ctl">
+<input class="t" id="name" placeholder="Titel (optional)">
+Dauer <input id="min" type="number" min="0" value="10"> Min <input id="sec" type="number" min="0" max="59" value="0"> Sek
+Beginn <input class="h" id="st" type="time" title="leer = jetzt">
+<button id="go">Start</button><button class="g" id="rs">Zurücksetzen</button><button class="g" id="fs">Vollbild</button>
+</div>
+<script>
+const $=i=>document.getElementById(i),p=n=>String(n).padStart(2,'0');
+let dur=0,startTs=0,endTs=0,active=false,done=false;
+const hm=t=>p(t.getHours())+':'+p(t.getMinutes())+(dur%60?':'+p(t.getSeconds()):'');
+function readDur(){return Math.max(0,(+$('min').value||0)*60+(+$('sec').value||0))}
+function fmt(s){s=Math.ceil(s);return p(Math.floor(s/60))+':'+p(s%60)}
+function beep(){try{const c=new AudioContext();[0,.4,.8].forEach(t=>{const o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.25)})}catch(e){}}
+function startTime(){
+ const v=$('st').value;if(!v)return Date.now();
+ const [h,m]=v.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);return d.getTime()}
+function draw(){
+ const now=Date.now();
+ $('clock').textContent=new Date(now).toLocaleTimeString('de-DE');
+ let left=dur,txt='',r=1;
+ if(active){
+  if(now<startTs){left=dur;txt='Beginn um '+hm(new Date(startTs))+' Uhr (in '+fmt((startTs-now)/1000)+')'}
+  else{left=Math.max(0,(endTs-now)/1000);txt=hm(new Date(startTs))+' – '+hm(new Date(endTs))+' Uhr'}
+  if(left<=0&&!done){done=true;beep()}
+ }
+ r=dur?left/dur:0;
+ $('info').textContent=txt;
+ $('time').textContent=fmt(left);
+ $('fill').style.width=(r*100)+'%';
+ $('fill').style.background=r<.1?'#ef4444':r<.25?'#f59e0b':'#22c55e';
+ document.body.classList.toggle('warn',active&&left>0&&now>=startTs&&r<.25);
+ document.body.classList.toggle('end',active&&left<=0);
+}
+function reset(){active=false;done=false;dur=readDur();$('go').textContent='Start';document.body.classList.remove('hide');draw()}
+$('go').onclick=()=>{
+ if(active){reset();return}
+ dur=readDur();if(!dur)return;
+ startTs=startTime();endTs=startTs+dur*1000;active=true;done=false;
+ $('go').textContent='Stopp';document.body.classList.add('hide')};
+$('rs').onclick=reset;
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('name').oninput=e=>$('title').textContent=e.target.value||'Arbeitszeit';
+['min','sec'].forEach(i=>$(i).onchange=()=>{if(!active){dur=readDur();draw()}});
+document.addEventListener('mousemove',()=>{document.body.classList.remove('hide');clearTimeout(window.h);if(active)window.h=setTimeout(()=>document.body.classList.add('hide'),3000)});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('go').click()}if(e.key==='f'&&e.target.tagName!=='INPUT')$('fs').click()});
+dur=readDur();setInterval(draw,100);draw();
+</script></body></html>
