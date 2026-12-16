@@ -7,10 +7,10 @@ h1{margin:0;font-size:20px;letter-spacing:.08em;font-variant:small-caps}h2{margi
 .card{background:#fffaf0;border:1px solid #d9c9a0;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
 button{font:inherit;cursor:pointer;border:2px solid var(--w);background:#fff;color:var(--w);border-radius:10px;padding:12px 14px;margin:4px 0}
 button.p{background:var(--w);color:#fff}button:disabled{opacity:.6}button.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}button.no{background:#b3261e;color:#fff;border-color:#b3261e}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts{display:grid;gap:8px}.opts button{width:100%;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts{display:grid;gap:8px}.opts button{width:100%;text-align:left;font-size:clamp(21px,5.4vw,30px);padding:14px 16px;line-height:1.25}
 .pet{text-align:center;font-size:96px;line-height:1.1;transition:transform .2s}.pet.bounce{transform:scale(1.25)}.pet small{font-size:30px;display:block}
 .bar{height:14px;background:#e3d7b8;border-radius:8px;overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}.bar.red i{background:#b3261e}.bar.grn i{background:#2e7d32}
-.q{font-size:28px;text-align:center;margin:12px 0;font-weight:bold}.sub{text-align:center;color:#6a5a40;font-size:14px}
+.task{font-size:clamp(24px,6vw,32px);font-weight:bold;color:#6b1f2a;text-align:center;margin:4px 0;line-height:1.2}.q{font-size:clamp(30px,7.4vw,48px);line-height:1.2;text-align:center;margin:12px 0;font-weight:bold}.sub{text-align:center;color:#6a5a40;font-size:14px}
 .lane{position:relative;height:38px;background:repeating-linear-gradient(90deg,#e8d8a8 0 20px,#e0cf9a 20px 40px);border-radius:8px;margin:6px 0;overflow:hidden}.lane span{position:absolute;top:2px;font-size:28px;transition:left .25s;left:0}.lane:after{content:"🏁";position:absolute;right:2px;top:4px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.fight{display:flex;justify-content:space-around;font-size:56px;text-align:center}.fight div small{display:block;font-size:14px}
 label{display:block;margin:8px 0;font-size:15px}input,select,textarea{font:inherit;padding:8px;border-radius:8px;border:1px solid #bbb}textarea{width:100%;min-height:90px;font-size:13px}
@@ -47,6 +47,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}.seg label{border:2px solid var(--w);border-radius:10px;padding:8px 4px;text-align:center;margin:0;background:#fff;min-width:0;font-size:14px;line-height:1.25}.seg input{display:none}.seg input:checked+span{font-weight:bold;color:#fff}.seg label:has(input:checked){background:var(--w);color:#fff}
 
 .hd{display:flex;gap:8px;align-items:center}.ib{padding:4px 9px;margin:0;border:2px solid #f7e9c0;background:transparent;color:#f7e9c0;border-radius:8px;font-size:16px}.ib.off{opacity:.45;text-decoration:line-through}
+.lvl{display:flex;gap:6px;margin:6px 0}.lvl button{flex:1;margin:0;padding:9px;font-size:17px}.lvl button.on{background:var(--w);color:#fff}
 .gbar{display:flex;gap:8px;margin-bottom:6px}.gbar button{flex:1;margin:0;padding:9px}
 #lt{position:fixed;inset:0;z-index:99;pointer-events:none}#lt .lw{position:absolute;inset:0;background:#e8ecff;animation:ltk .9s ease-out forwards}#lt svg{position:absolute;inset:0;width:100%;height:100%;animation:ltb .9s ease-out forwards}
 @keyframes ltk{0%{opacity:0}6%{opacity:.6}14%{opacity:.08}22%{opacity:.5}40%{opacity:.05}100%{opacity:0}}@keyframes ltb{0%{opacity:0}6%{opacity:1}60%{opacity:.9}100%{opacity:0}}
@@ -72,9 +73,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 .tb.sel{outline:3px solid var(--g);background:#fff4d6}.tb .sub{font-size:12px;margin-top:2px}
 .duelov{position:fixed;inset:0;z-index:60;background:#f3ead7;display:flex;flex-direction:column;touch-action:manipulation}.duelov.side{flex-direction:row}
 .dh{flex:1;display:flex;flex-direction:column;padding:8px 14px 10px;min-height:0;min-width:0;position:relative}.dh.flip{transform:rotate(180deg)}
-.dtop{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:18px}.dsc{font-size:30px}
-.dqs{font-size:13px;color:#6a5a40;text-align:center}.dqq{font-size:clamp(20px,5vw,38px);font-weight:bold;text-align:center;margin:4px 0;line-height:1.15}
-.dgo{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0}.dgo button{margin:0;font-size:var(--bf,clamp(14px,2.7vw,24px));text-align:center;border-radius:16px;padding:6px;overflow:hidden;line-height:1.15}
+.dtop{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:22px}.dsc{font-size:34px}
+.dqs{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.dr{font-size:15px;color:#6a5a40}.dt{font-size:clamp(22px,3.8vw,38px);font-weight:bold;color:#6b1f2a;line-height:1.15}.dqq{font-size:clamp(28px,7vw,60px);font-weight:bold;text-align:center;margin:4px 0;line-height:1.12;overflow-wrap:break-word;hyphens:auto}
+.dgo{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0}.dgo button{margin:0;font-size:var(--bf,clamp(20px,4vw,36px));text-align:center;border-radius:16px;padding:8px;overflow:hidden;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
 .dmsg{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:44px;font-weight:bold;pointer-events:none;text-shadow:0 2px 6px #fff}
 .dc{flex:0 0 66px;background:#2a2118;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:5px 12px;align-items:stretch}
 .duelov.side .dc{flex:0 0 66px;flex-direction:row;padding:12px 5px}
@@ -335,12 +336,12 @@ const STAGES=[[0,'Tiro'],[100,'Discipulus'],[300,'Eques'],[700,'Senator'],[1500,
 const MODES={voc:'A · Vokabeln',decl:'B · Deklinationen',konj:'C · Konjugationen',stamm:'D · Stammformen',mix:'E · Gemischt'};
 const GF={decl:[1,2,3],konj:[4,5,6,7,8]};
 const MODEK={voc:['v1','v2','gen','gnd','pf'],decl:['form','bilden','pron','gen','gnd','lf'],konj:['form','bilden','klasse','lf'],stamm:['sf']};
-const def={klasse:'',intro:true,snd:true,mus:true,fx:true,pet:'wolf',name:'',pupil:'',xp:0,coins:0,hunger:70,wis:60,last:Date.now(),box:{},from:1,to:3,cum:false,mode:'mix',vac:false,st:{},ls:{}};
+const def={lvl:'l',ov:'',klasse:'',intro:true,snd:true,mus:true,fx:true,pet:'wolf',name:'',pupil:'',xp:0,coins:0,hunger:70,wis:60,last:Date.now(),box:{},from:1,to:3,cum:false,mode:'mix',vac:false,st:{},ls:{}};
 let S;try{S=Object.assign({},def,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},def)}
 if(!MODES[S.mode])S.mode='mix';
 let LOCK=false;
 (function(){const p=new URLSearchParams(location.search);if(p.get('von')){S.from=+p.get('von')||1;S.to=+p.get('bis')||S.from;S.cum=p.get('kum')==='1';S.sc=S.cum?'upto':(S.from===S.to?'one':'range');LOCK=true}
- if(MODES[p.get('m')]){S.mode=p.get('m');LOCK=true}})();
+ if(MODES[p.get('m')]){S.mode=p.get('m');LOCK=true}if(['l','m','s'].includes(p.get('stufe')))S.lvl=p.get('stufe');const ue=p.get('ue');if(ue&&!/^\s*javascript:/i.test(ue))S.ov=ue})();
 const save=()=>{S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 (function(){const h=Math.min((Date.now()-S.last)/36e5,72);if(!S.vac){S.hunger=Math.max(10,S.hunger-1.5*h);S.wis=Math.max(20,S.wis-.8*h)}save()})();
 const clamp=v=>Math.max(0,Math.min(100,v));
@@ -351,7 +352,9 @@ const pool=()=>D.filter(d=>d.L>=lo()&&d.L<=hi());
 const bx=d=>S.box[d.h]||0;
 function rec(cat,ok,L){const a=S.st[cat]||(S.st[cat]=[0,0]);a[0]++;if(ok)a[1]++;if(L){const b=S.ls[L]||(S.ls[L]=[0,0]);b[0]++;if(ok)b[1]++}}
 function pick(p,n){const out=[],used=new Set();let t=0;while(out.length<n&&used.size<p.length&&t++<999){const w=p.map((d,i)=>used.has(i)?0:1/(1+bx(d)));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<p.length;i++){r-=w[i];if(r<=0&&w[i]>0){used.add(i);out.push(p[i]);break}}}return out}
-function distract(c,cands,n=3){return shuf(uniq(cands.filter(x=>x&&x!==c))).slice(0,n)}
+const LV={l:'leicht',m:'mittel',s:'schwer'};const DN=()=>3+({l:0,m:1,s:2}[S.lvl]||0);const TS=x=>Math.max(4,Math.round(x*({l:1,m:.8,s:.6}[S.lvl]||1)));
+const nla2=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function distract(c,cands,n=DN()){let u=uniq(cands.filter(x=>x&&x!==c));if(S.lvl==='m'||S.lvl==='s'){const cc=nla2(c);u=u.map(x=>[osa(nla2(x),cc)+Math.random()*1.5,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(S.lvl==='m')u=shuf(u.slice(0,Math.max(n*3,12)));return u.slice(0,n)}return shuf(u).slice(0,n)}
 const part=(d,i)=>(d.l.split(', ')[i]||'');
 const strip=s=>s.replace(/\s*\([^)]*\)/g,'').trim();
 const E=[];const FM={};
@@ -377,7 +380,7 @@ function qForm(){const en=enabled();if(!en.length)return null;const e=rnd(en),f=
 function qBilden(){const en=enabled().filter(e=>e.lem);if(!en.length)return null;const e=rnd(en);const a=e.forms[0];
  const sib=e.tab.r.map(r=>r[1][e.ci]).concat(e.tab.r[e.ri][1]).map(c=>c&&strip(c.split(' / ')[0]));
  const o=distract(a,shuf(sib)).filter(x=>!e.forms.includes(x)&&x!=='–'&&x!=='-');if(o.length<3)return null;
- return{cat:CAT[e.g],p:e.lem+' → '+e.lab,s:'Bilde die Form',a:a,o:shuf([a,...o.slice(0,3)])}}
+ return{cat:CAT[e.g],p:e.lem+' → '+e.lab,s:'Bilde die Form',a:a,o:shuf([a,...o.slice(0,DN())])}}
 function qPron(){const en=enabled().filter(e=>e.g===3);if(!en.length)return null;const all=E.filter(e=>e.g===3);const e=rnd(en),f=rnd(e.forms);
  const valid=new Set(FM[f].filter(x=>x.g===3).map(x=>x.cls));const av=uniq(all.filter(x=>x.ml<=hi()).map(x=>x.cls)),names=uniq(all.map(x=>x.cls));
  let o=distract(e.cls,av.filter(n=>!valid.has(n)));if(o.length<3)o=o.concat(distract(e.cls,names.filter(n=>!valid.has(n)&&!o.includes(n)),3-o.length));if(o.length<3)return null;
@@ -398,7 +401,7 @@ function qSf(){const b=hi();const has=d=>d.w.startsWith('Verb')&&d.v&&(d.v[0]||(
  return{w:d,cat:'Stammformen',p:d.h+' – '+d.d,s:'Stammform: '+lb[k]+'?',a:right,o:shuf([right,...o])}}
 function makeQ(kinds){let ks=kinds.filter(k=>S.mode==='mix'||MODEK[S.mode].includes(k));if(!ks.length)ks=S.mode==='voc'?['v1','v2']:S.mode==='stamm'?['sf']:S.mode==='decl'?['form','bilden']:S.mode==='konj'?['form','bilden','klasse']:['form','bilden','lf'];
  const p=pool(),all=D;
- for(let tries=0;tries<40;tries++){const k=rnd(ks);let q=null;
+ for(let tries=0;tries<40;tries++){const k=rnd(S.lvl==='s'?ks.concat(ks.filter(x=>['v2','gen','pf','bilden','lf','sf'].includes(x))):ks);let q=null;
   if(k==='form')q=qForm();else if(k==='bilden')q=qBilden();else if(k==='pron')q=qPron();else if(k==='klasse')q=qKlasse();else if(k==='lf')q=qLf();else if(k==='sf')q=qSf();
   else{const d=pick(p,1)[0];if(!d)continue;const same=all.filter(x=>x.w===d.w&&x!==d);
    if(k==='v1'){const o=distract(d.d,same.map(x=>x.d));if(o.length>=3)q={w:d,cat:'Vokabeln',p:d.l,s:'Was heißt das?',a:d.d,o:shuf([d.d,...o])}}
@@ -410,8 +413,8 @@ function makeQ(kinds){let ks=kinds.filter(k=>S.mode==='mix'||MODEK[S.mode].inclu
   if(q)return q}
  const d=pick(p,1)[0],o=distract(d.d,all.filter(x=>x.w===d.w&&x!==d).map(x=>x.d));return{w:d,cat:'Vokabeln',p:d.l,s:'Was heißt das?',a:d.d,o:shuf([d.d,...o])}}
 let TMR=null;
-function ask(box,q,cb,delay,secs){clearInterval(TMR);
- box.innerHTML=`<div class="sub">${q.s}</div><div class="q">${q.p}</div>${secs?'<div class="bar red"><i id="tb" style="width:100%"></i></div>':''}<div class="opts"></div>`;
+function ask(box,q,cb,delay,secs){clearInterval(TMR);if(secs)secs=TS(secs);
+ box.innerHTML=`<div class="task">${q.s}</div><div class="q">${q.p}</div>${secs?'<div class="bar red"><i id="tb" style="width:100%"></i></div>':''}<div class="opts"></div>`;
  const oc=box.querySelector('.opts');let done=false,t0=Date.now(),lt=99;
  const fin=(t,b)=>{if(done)return;done=true;clearInterval(TMR);const ok=t===q.a;if(b)b.classList.add(ok?'ok':'no');
   if(!ok)[...oc.children].forEach(x=>{if(x.textContent===q.a)x.classList.add('ok')});
@@ -431,13 +434,15 @@ function petCard(msg){const st=stage();const nxt=STAGES.find(x=>x[0]>S.xp);
 function scopeText(){const a=lo(),b=hi();return(a===b?'Lektion '+a:'Lektionen '+a+'–'+b)+' · '+MODES[S.mode]}
 let RUN=0,RIV=null;
 function stopAll(){RUN++;clearInterval(TMR);clearInterval(RIV);const d=document.getElementById('duelov');if(d)d.remove();const v=document.getElementById('vt');if(v&&!VT)v.remove()}
-function gbar(again){return `<div class="gbar"><button onclick="sfx('click');home()">← Zurück</button><button onclick="sfx('click');${again}()">↻ Neustart</button></div>`}
+function setLvl(k){S.lvl=k;save();sfx('click');home()}
+function goOv(){sfx('click');if(/^javascript:/i.test(S.ov||'')||!S.ov){home();return}stopAll();location.href=S.ov}
+function gbar(again){return `<div class="gbar"><button onclick="sfx('click');home()">← Zurück</button><button onclick="sfx('click');${again}()">↻ Neustart</button>${S.ov?'<button onclick="goOv()">🏠 Übersicht</button>':''}</div>`}
 function home(){stopAll();setMusic('calm');head();syncBtns();const mood=S.hunger<30?'Mir knurrt der Magen – füttere mich!':S.wis<35?'Ich habe schon einiges vergessen … üben wir?':'Ich fühle mich großartig. Salve!';
- m.innerHTML=petCard(mood)+`<div class="card"><div class="sub">${scopeText()}${LOCK?' · 🔒 Vorgabe der Lehrkraft':''}</div><div class="grid">
+ m.innerHTML=petCard(mood)+`<div class="card"><div class="sub">${scopeText()}${LOCK?' · 🔒 Vorgabe der Lehrkraft':''}</div><div class="lvl">${['l','m','s'].map(k=>`<button class="${(S.lvl||'l')===k?'on':''}" onclick="setLvl('${k}')">${LV[k]}</button>`).join('')}</div><div class="sub" style="margin-bottom:6px">Stufe ${LV[S.lvl||'l']}: ${({l:'4 Antworten, volle Zeit',m:'5 Antworten, ähnlichere Falschantworten, 20 % weniger Zeit, 25 % mehr Belohnung',s:'6 Antworten, sehr ähnliche Falschantworten, 40 % weniger Zeit, 50 % mehr Belohnung'})[S.lvl||'l']}</div><div class="grid">
  <button class="p" onclick="sfx('click');feed()">🍖 Füttern</button><button class="p" onclick="sfx('click');blitz()">⚡ Formenblitz</button>
  <button class="p" onclick="sfx('click');race()">🏇 Wagenrennen</button><button class="p" onclick="sfx('click');arena()">⚔️ Arena</button>
- <button class="p" style="grid-column:1/-1" onclick="sfx('click');duell()">👥 Duell · zwei Spieler</button><button class="p" style="grid-column:1/-1" onclick="sfx('click');vtOpenPractice()">📝 Vokabeltest (Übung)</button><button onclick="sfx('click');report()">📋 Bericht</button><button onclick="sfx('click');settings()">⚙️ Einstellungen</button></div></div>`}
-function reward(xp,coins,h,w){const b=stage()[0];S.xp+=xp;S.coins+=coins;S.hunger=clamp(S.hunger+h);S.wis=clamp(S.wis+w);save();if(stage()[0]!==b)setTimeout(()=>sfx('level'),900)}
+ <button class="p" style="grid-column:1/-1" onclick="sfx('click');duell()">👥 Duell · zwei Spieler</button><button class="p" style="grid-column:1/-1" onclick="sfx('click');vtOpenPractice()">📝 Vokabeltest (Übung)</button><button onclick="sfx('click');report()">📋 Bericht</button><button onclick="sfx('click');settings()">⚙️ Einstellungen</button>${S.ov?`<button style="grid-column:1/-1" onclick="goOv()">🏠 Zur Übersichtsseite</button>`:''}</div></div>`}
+function reward(xp,coins,h,w){const fx=({l:1,m:1.25,s:1.5}[S.lvl]||1);xp=Math.round(xp*fx);coins=Math.round(coins*fx);const b=stage()[0];S.xp+=xp;S.coins+=coins;S.hunger=clamp(S.hunger+h);S.wis=clamp(S.wis+w);save();if(stage()[0]!==b)setTimeout(()=>sfx('level'),900)}
 function result(t,body,again,mode){head();m.innerHTML=`<div class="card"><h2>${t}</h2>${body}<div class="gbar">${again?`<button class="p" onclick="sfx('click');${again}()">↻ Nochmal</button>`:''}<button onclick="sfx('click');home()">← Zurück zur Domus</button></div></div>`;
  if(mode==='win')sfx('win');else if(mode==='lose')sfx('lose');else if(mode==='bad'){sfx('lose');setTimeout(lightning,350)}}
 function feed(){stopAll();setMusic('calm');const my=RUN;let n=0,r=0;const N=10;m.innerHTML=gbar('feed')+petCard('Los geht\'s!')+'<div class="card" id="qb"></div>';
@@ -562,17 +567,23 @@ function duell(){stopAll();setMusic('calm');const ph=isPhone();m.innerHTML=gbar(
  <h3 style="margin:12px 0 6px">Spielart</h3><div class="seg" style="grid-template-columns:1fr 1fr"><label style="${ph?'opacity:.45':''}"><input type="radio" name="dm" value="sim" ${!ph&&(S.dm||'sim')==='sim'?'checked':''} ${ph?'disabled':''}><span>Gleichzeitig</span></label><label><input type="radio" name="dm" value="turn" ${ph||S.dm==='turn'?'checked':''}><span>Nacheinander</span></label></div>
  ${ph?'<div class="sub" style="text-align:left;margin-top:6px">Auf dem Handy ist nur „Nacheinander“ möglich. „Gleichzeitig“ gibt es auf dem Tablet.</div>':`<h3 style="margin:12px 0 6px">Sitzordnung (bei „Gleichzeitig“)</h3><div class="seg" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="ds" value="opp" ${(S.ds||'opp')==='opp'?'checked':''}><span>Gegenüber</span></label><label><input type="radio" name="ds" value="side" ${S.ds==='side'?'checked':''}><span>Nebeneinander</span></label></div>
  <h3 style="margin:12px 0 6px">Animation (bei „Gleichzeitig“)</h3><div class="seg">${Object.entries(DTH).map(([k,v])=>`<label><input type="radio" name="da" value="${k}" ${(S.da||'rope')===k?'checked':''}><span>${v}</span></label>`).join('')}</div>`}
- <div class="sub" style="text-align:left;margin-top:8px"><b>Gleichzeitig (Tablet):</b> Beide sehen dieselbe Frage und haben eigene Tasten. Wer zuerst richtig antwortet, bekommt 10 Punkte plus Zeitbonus. Eine falsche Antwort sperrt dich für die Runde. Bei „Gegenüber“ liegt das Gerät flach, die obere Hälfte steht auf dem Kopf.<br><b>Nacheinander:</b> Jeder bekommt eigene Fragen mit 12 Sekunden.<br>Fragen aus: ${scopeText()}. Das Duell zählt nicht für den Bericht.</div>
+ <div class="sub" style="text-align:left;margin-top:8px"><b>Gleichzeitig (Tablet):</b> Beide sehen dieselbe Frage und haben eigene Tasten. Wer zuerst richtig antwortet, bekommt 10 Punkte plus Zeitbonus. Eine falsche Antwort sperrt dich für die Runde. Bei „Gegenüber“ liegt das Gerät flach, die obere Hälfte steht auf dem Kopf.<br><b>Nacheinander:</b> Jeder bekommt eigene Fragen mit ${TS(12)} Sekunden.<br>Fragen aus: ${scopeText()}. Das Duell zählt nicht für den Bericht.</div>
  <button class="p" style="width:100%;margin-top:8px" onclick="sfx('click');startDuell(true)">⚔️ Duell beginnen</button></div>`}
 function duellAgain(){startDuell(false)}
 function startDuell(fromForm){if(fromForm){S.d1=$('#d1').value.trim();S.d2=$('#d2').value.trim();S.dn=+$('#dn').value||8;S.dm=document.querySelector('input[name=dm]:checked').value;const ds=document.querySelector('input[name=ds]:checked'),da=document.querySelector('input[name=da]:checked');if(ds)S.ds=ds.value;if(da)S.da=da.value;save()}
  (S.dm||'sim')==='turn'||isPhone()?startDuellTurn():duelSim()}
-function duelSim(){stopAll();setMusic('battle');const my=RUN;const nm=[S.d1||'Spieler 1',S.d2||'Spieler 2'],N=S.dn||8,T=12,side=S.ds==='side',COL=['#6b1f2a','#1f4f8f'],th=S.da||'rope';
+function fitDuel(h,qq,o){const run=()=>{if(!h||!h.clientHeight)return;const dt=h.querySelector('.dt'),bs=[...o.children];if(!bs.length)return;o.style.gridTemplateColumns=(bs.length>=5&&h.clientWidth>h.clientHeight*1.25)?'repeat(3,1fr)':'';
+ const qmax=Math.min(64,Math.round(h.clientWidth/9)),dmax=Math.min(38,Math.round(h.clientWidth/16)),gmax=Math.min(46,Math.round(Math.min(h.clientWidth,h.clientHeight)/8));
+ const fits=g=>{bs.forEach(b=>b.style.fontSize=g+'px');return bs.every(b=>b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1)};
+ const bestG=()=>{let lo=12,hi=gmax,r=12;while(lo<=hi){const mid=(lo+hi)>>1;if(fits(mid)){r=mid;lo=mid+1}else hi=mid-1}return r};
+ let best=null;for(let s=1;s>=.4;s-=.1){const qf=Math.max(20,Math.round(qmax*s)),df=Math.max(16,Math.round(dmax*s));qq.style.fontSize=qf+'px';if(dt)dt.style.fontSize=df+'px';const g=bestG();if(!best||g>best.g)best={qf,df,g};if(g>=26)break}
+ qq.style.fontSize=best.qf+'px';if(dt)dt.style.fontSize=best.df+'px';bs.forEach(x=>x.style.fontSize=best.g+'px')};run();requestAnimationFrame(run)}
+function duelSim(){stopAll();setMusic('battle');const my=RUN;const nm=[S.d1||'Spieler 1',S.d2||'Spieler 2'],N=S.dn||8,T=TS(12),side=S.ds==='side',COL=['#6b1f2a','#1f4f8f'],th=S.da||'rope';
  let sc=[0,0],cor=[0,0],round=0,q=null,locked=[0,0],done=false,t0=0;
  const el=document.createElement('div');el.id='duelov';el.className='duelov'+(side&&th==='bar'?' side':'');
  const half=i=>`<div class="dh${i===1&&!side?' flip':''}" style="border-top:6px solid ${COL[i]}"><div class="dtop"><span style="color:${COL[i]}">${escH(nm[i])}</span><span id="d${i}s" class="dsc">0</span></div><div class="dqs" id="d${i}h"></div><div class="dqq" id="d${i}q"></div><div class="dgo" id="d${i}o"></div><div class="dmsg" id="d${i}m"></div></div>`;
- const mid=`<div class="dc"><div class="tug"><i id="dt0" style="flex:1;background:${COL[0]}"></i><i id="dt1" style="flex:1;background:${COL[1]}"></i></div><div class="tmw"><i id="dtm"></i></div><button class="dx" onclick="sfx('click');endDuel();home()">✕ Ende</button></div>`;
- const band=`<div class="band${th==='chariot'?' big':''}">${duelAnim(th,COL)}<div class="anmsg" id="anm"></div><div class="bmeta"><div class="tmw"><i id="dtm"></i></div><button class="dx" onclick="sfx('click');endDuel();home()">✕ Ende</button></div></div>`;
+ const mid=`<div class="dc"><div class="tug"><i id="dt0" style="flex:1;background:${COL[0]}"></i><i id="dt1" style="flex:1;background:${COL[1]}"></i></div><div class="tmw"><i id="dtm"></i></div><button class="dx" onclick="sfx('click');endDuel();home()">✕ Ende</button>${S.ov?`<button class="dx" onclick="endDuel();goOv()">🏠</button>`:''}</div>`;
+ const band=`<div class="band${th==='chariot'?' big':''}">${duelAnim(th,COL)}<div class="anmsg" id="anm"></div><div class="bmeta"><div class="tmw"><i id="dtm"></i></div><button class="dx" onclick="sfx('click');endDuel();home()">✕ Ende</button>${S.ov?`<button class="dx" onclick="endDuel();goOv()">🏠</button>`:''}</div></div>`;
  el.innerHTML=th==='bar'?(side?half(0)+mid+half(1):half(1)+mid+half(0)):(side?band+`<div class="drow">${half(0)}${half(1)}</div>`:half(1)+band+half(0));document.body.appendChild(el);
  const kids=i=>{const o=document.getElementById('d'+i+'o');return[...(o&&o.children||[])]};
  const msg=(i,t,c)=>{const e=document.getElementById('d'+i+'m');if(e){e.textContent=t;e.style.color=c}};
@@ -584,15 +595,15 @@ function duelSim(){stopAll();setMusic('battle');const my=RUN;const nm=[S.d1||'Sp
   else{locked[i]=1;if(b)b.classList.add('no');kids(i).forEach(x=>x.disabled=true);sfx('no');msg(i,'gesperrt','#b3261e');
    if(locked[0]&&locked[1]){done=true;clearInterval(TMR);reveal();msg(0,'beide falsch','#6a5a40');msg(1,'beide falsch','#6a5a40');nextR()}}}
  function show(){q=makeQ(DKS);q.norec=true;DUEL.q=q;locked=[0,0];done=false;t0=Date.now();
-  [0,1].forEach(i=>{const h=document.getElementById('d'+i+'h'),qq=document.getElementById('d'+i+'q'),o=document.getElementById('d'+i+'o');if(h)h.textContent='Runde '+(round+1)+' von '+N+' · '+q.s;if(qq){qq.textContent=q.p;qq.style.fontSize=q.p.length>70?'15px':q.p.length>40?'18px':''}if(o){const ml=Math.max(...q.o.map(x=>x.length));o.style.setProperty('--bf',ml>60?'12px':ml>36?'14px':ml>20?'clamp(14px,2.2vw,20px)':'clamp(14px,2.7vw,24px)');o.innerHTML='';q.o.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(i,t,b);o.appendChild(b)})}msg(i,'','#000')});
+  [0,1].forEach(i=>{const h=document.getElementById('d'+i+'h'),qq=document.getElementById('d'+i+'q'),o=document.getElementById('d'+i+'o');if(h)h.innerHTML='<span class="dr">Runde '+(round+1)+' von '+N+'</span><span class="dt">'+q.s+'</span>';if(qq){qq.textContent=q.p;qq.style.fontSize=''}if(o){o.style.removeProperty('--bf');o.innerHTML='';q.o.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(i,t,b);o.appendChild(b)})}if(h&&qq&&o)fitDuel(h.parentNode,qq,o);msg(i,'','#000')});
   clearInterval(TMR);TMR=setInterval(()=>{const l=T-(Date.now()-t0)/1000;const e=document.getElementById('dtm');if(e)e.style.width=Math.max(0,l/T*100)+'%';if(l<=0&&!done){done=true;clearInterval(TMR);reveal();msg(0,'Zeit!','#b3261e');msg(1,'Zeit!','#b3261e');sfx('no');nextR()}},100)}
  function finish(){const w=sc[0]===sc[1]?-1:sc[0]>sc[1]?0:1;sfx('win');const an=document.getElementById('anm');if(an)an.textContent=w<0?'🤝 Unentschieden':'🏆 '+nm[w];if(w>=0&&th!=='rope'&&th!=='bar'){const g=document.getElementById('an'+w),ix=g&&g.querySelector('.inx');if(ix)ix.classList.add('win')}
   [0,1].forEach(i=>{const h=document.getElementById('d'+i+'h'),qq=document.getElementById('d'+i+'q'),o=document.getElementById('d'+i+'o');if(h)h.textContent='';
-   if(qq)qq.innerHTML=`<div style="font-size:1.4em">${w<0?'🤝 Unentschieden':i===w?'🏆 Sieg!':'Knapp daneben'}</div><div style="font-size:.6em;font-weight:normal">${escH(nm[i])}: ${sc[i]} Punkte · ${cor[i]} von ${N} richtig</div>`;
+   if(qq)qq.innerHTML=`<div style="font-size:1.1em">${w<0?'🤝 Unentschieden':i===w?'🏆 Sieg!':'Knapp daneben'}</div><div style="font-size:.6em;font-weight:normal">${escH(nm[i])}: ${sc[i]} Punkte · ${cor[i]} von ${N} richtig</div>`;
    if(o){o.innerHTML='<button class="p" onclick="sfx(\'click\');startDuell(false)">↻ Nochmal</button><button onclick="sfx(\'click\');endDuel();home()">← Zurück</button>'}msg(i,'','#000')})}
- DUEL.pick=pick;DUEL.finish=finish;upd();show()}
+ DUEL.pick=pick;DUEL.finish=finish;addEventListener('resize',()=>{if(document.getElementById('duelov')&&!done)[0,1].forEach(i=>{const h=document.getElementById('d'+i+'h'),qq=document.getElementById('d'+i+'q'),o=document.getElementById('d'+i+'o');if(h&&qq&&o)fitDuel(h.parentNode,qq,o)})});upd();show()}
 
-function startDuellTurn(){stopAll();setMusic('battle');const my=RUN;const nm=[S.d1||'Spieler 1',S.d2||'Spieler 2'],N=S.dn||8,T=12;let sc=[0,0],cor=[0,0],turn=0,round=0;
+function startDuellTurn(){stopAll();setMusic('battle');const my=RUN;const nm=[S.d1||'Spieler 1',S.d2||'Spieler 2'],N=S.dn||8,T=TS(12);let sc=[0,0],cor=[0,0],turn=0,round=0;
  m.innerHTML=gbar('duellAgain')+`<div class="card"><div class="hud"><div id="dp0"></div><div id="dp1" style="text-align:right"></div></div><div class="sub" id="dst"></div></div><div class="card" id="qb"></div>`;
  const board=()=>{[0,1].forEach(i=>{const e=$('#dp'+i);if(e)e.innerHTML=`<b style="font-size:16px;${turn===i?'color:#6b1f2a;text-decoration:underline':'opacity:.6'}">${escH(nm[i])}</b><div style="font-size:26px;font-weight:bold">${sc[i]}</div>`});const s=$('#dst');if(s)s.textContent=`Runde ${round+1} von ${N}`};
  const step=()=>{if(my!==RUN)return;
@@ -622,6 +633,7 @@ function settings(){const sc=S.sc||(S.cum?'upto':(S.from===S.to?'one':'range'));
  <div class="row" style="justify-content:flex-start;margin:10px 0"><span id="wf">${lsel('f',S.from)}</span><span id="wd">–</span><span id="wt">${lsel('t',S.to)}</span></div>
  <div class="sub" id="cn" style="text-align:left"></div><div class="sub" style="text-align:left">Stammformen: bis L 10 nur Präsens (1. Sg.), ab L 11 mit Perfekt, ab L 18 mit PPP.</div>`}
  <h3 style="margin:14px 0 6px">Weiteres</h3>
+ <label>Adresse der Übersichtsseite (optional, für den Knopf „🏠 Übersicht“) <input id="ov" value="${escH(S.ov||'')}" placeholder="https://…/index.html" style="width:100%"></label>
  <label><input type="checkbox" id="ri" ${S.intro!==false?'checked':''}> Startbild (Intro) beim Öffnen zeigen</label>
  <label><input type="checkbox" id="fx" ${S.fx?'checked':''}> Blitz-Lichteffekt bei Niederlagen</label>
  <label><input type="checkbox" id="v" ${S.vac?'checked':''}> Schonmodus (Ferien: Tier vergisst nichts)</label>
@@ -728,6 +740,7 @@ const VTCSS=`.vts{font-family:Georgia,'Times New Roman',serif;color:#2a2118;max-
 .vit{background:#fffaf0;border:1px solid #d9c9a0;border-left:6px solid #b8923a;border-radius:12px;padding:10px 14px;margin:9px 0;page-break-inside:avoid}.vit.ok{border-left-color:#2e7d32}.vit.no{border-left-color:#b3261e}.vit.tl{border-left-color:#d4a72c}
 .vit h3{margin:0 0 4px;font-size:19px}.vit h3 small{font-weight:normal;color:#6a5a40;font-size:13px}.vl{font-size:14.5px;margin:2px 0}.vl .t{color:#6a5a40}.g{color:#2e7d32}.r{color:#b3261e}.a{color:#9a7a14}.vl i{font-style:normal;background:#f1e3b0;border-radius:6px;padding:0 6px;font-size:12.5px;color:#6a4a00}
 .vts-foot{margin-top:14px;padding:10px 14px;background:#f3ead7;border:1px dashed #b8923a;border-radius:10px;font-size:13.5px}.code{font:bold 20px 'Courier New',monospace;letter-spacing:.08em;color:#6b1f2a}.stamp{display:inline-block;border:3px double #2e7d32;color:#2e7d32;padding:4px 12px;border-radius:8px;transform:rotate(-3deg);font-weight:bold;margin-top:6px}
+.hint{background:linear-gradient(#fffdf5,#fbf2d9);border:2px solid #b8923a;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 3px 10px #0002}.hh{text-align:center;font-size:19px;letter-spacing:.08em;font-variant:small-caps;color:#6b1f2a;font-weight:bold;border-bottom:2px double #b8923a;padding-bottom:8px;margin-bottom:6px}.hrow{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px dotted #d9c9a0;font-size:15px;line-height:1.35}.hrow:last-of-type{border-bottom:0}.hic{min-width:38px;height:38px;border-radius:50%;background:#f1e3b0;border:2px solid #b8923a;display:flex;align-items:center;justify-content:center;font-size:19px}.hrow.ok{background:#e8f3e1;border-radius:10px;border:1px solid #9bc48a;margin:4px 0}.hrow.ok .hic{background:#cfe8c3;border-color:#5a9a4a}.hrow.real .hic{background:#f6c9c4;border-color:#b3261e}.hrow.sim .hic{background:#cfeaf3;border-color:#1f6f8b}.hnote{margin:10px 0 6px;font-weight:bold;color:#6b1f2a;text-align:center}.hchips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.chip{display:flex;align-items:center;gap:8px;border:2px solid;border-radius:10px;background:#fff;padding:3px 8px 3px 3px;font-size:15px}.chip b{color:#fff;min-width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center}.hsub{text-align:center;font-size:12.5px;color:#6a5a40;margin-top:6px}
 .vmode{padding:9px 14px;border-radius:10px;font-weight:bold;text-align:center;letter-spacing:.05em;margin:10px 0;font-size:15px}.vmode.real{background:#b3261e;color:#fff;border:2px solid #7d1510}.vmode.sim{background:#1f6f8b;color:#fff;border:2px dashed #cfeaf3}.vmode.st{position:sticky;top:0;z-index:6;margin:6px 0}
 .vsw{display:flex;gap:8px;margin:8px 0}.vsw button{flex:1;margin:0;font-size:15px}.vsw button.on{background:#6b1f2a;color:#fff}.vts{position:relative}.vts.sim::after{content:'ÜBUNG';position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) rotate(-22deg);font-size:clamp(60px,18vw,130px);font-weight:bold;color:#1f6f8b1f;pointer-events:none;letter-spacing:.1em}
 @media print{.noprint{display:none!important}.vts{max-width:none;padding:0}body{background:#fff}}`;
@@ -746,6 +759,12 @@ function vtBody(R){const sc=R.cfg.scale;const I=R.items.map((x,i)=>{const cls=x.
  <div style="margin-top:6px;font-size:12.5px;color:#6a5a40">Kleine Tippfehler (vertauschte, fehlende oder doppelte Buchstaben) werden nicht als Fehler gewertet und mit „Tippfehler toleriert“ gekennzeichnet. Längenzeichen und Artikel sind optional.</div></div></div>
  <script type="application/json" id="lm-result">${JSON.stringify(R).replace(/</g,'\\u003c')}<\/script>`}
 function vtDoc(R){return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vokabeltest ${escH(R.name||'')} – ${escH(R.cfg.id)}</title><style>body{margin:0;background:#f3ead7}${VTCSS}</style></head><body>${vtBody(R)}</body></html>`}
+const vtHints=cfg=>{const sc=cfg.scale,P=cfg.pts;const rg=[[sc[0],P],[sc[1],sc[0]-1],[sc[2],sc[1]-1],[sc[3],sc[2]-1],[sc[4],sc[3]-1],[0,sc[4]-1]];const cols=['#2e7d32','#558b2f','#9a7a14','#c77700','#c0392b','#8e1b1b'];
+ const row=(ic,t,c)=>`<div class="hrow ${c||''}"><span class="hic">${ic}</span><div>${t}</div></div>`;
+ return `<div class="hint"><div class="hh">📜 Hinweise zum Test 📜</div>`+(cfg.off?row('🏛️','<b>Echter Test:</b> Das Ergebnis wird bewertet, die Lehrkraft bestätigt die Note.','real'):row('🎮','<b>Übung:</b> Das Ergebnis wird nicht bewertet.','sim'))+
+ row('✍️','Übersetze ins <b>Deutsche</b>. Eine passende Bedeutung genügt. Artikel und Längenzeichen sind optional.')+row('🏺','Bei Substantiven wählst du das <b>Genus</b>, bei manchen gibst du zusätzlich den <b>Genitiv</b> an.')+
+ row('🍀','<b>Kleine Tippfehler</b> (vertauschte, fehlende oder doppelte Buchstaben) kosten <b>keinen Punkt</b>. Sie werden im Ergebnis markiert.','ok')+row('👁️','Das Wechseln in andere Apps oder Tabs wird protokolliert.')+(cfg.min?row('⏱️','Zeitlimit: <b>'+cfg.min+' Minuten</b>. Danach wird automatisch abgegeben.'):'')+
+ `<div class="hnote">Notenschlüssel</div><div class="hchips">${rg.map((r,i)=>`<div class="chip" style="border-color:${cols[i]}"><b style="background:${cols[i]}">${i+1}</b>${r[0]>=r[1]?r[1]:r[0]+'–'+r[1]}</div>`).join('')}</div><div class="hsub">Jede Abfrage zählt einen Punkt · insgesamt ${P} Punkte</div></div>`};
 const vtBanner=(cfg,st)=>cfg.off?`<div class="vmode real${st?' st':''}">● ECHTER TEST – wird bewertet</div>`:`<div class="vmode sim${st?' st':''}">🎮 ÜBUNG / SIMULATION – wird nicht gewertet</div>`;
 const vtSwitch=cfg=>cfg.lock?'':`<div class="vsw noprint"><button class="${cfg.off?'':'on'}" onclick="vtMode(0)">🎮 Übung / Simulation</button><button class="${cfg.off?'on':''}" onclick="vtMode(1)">📝 Echter Test</button></div>`;
 function vtMode(o){const n=document.getElementById('vn'),k=document.getElementById('vk');if(n)S.pupil=n.value;if(k)S.klasse=k.value;VT.cfg.off=!!o;vtStart(VT.cfg)}
@@ -758,7 +777,7 @@ function vtClose(){const e=document.getElementById('vt');if(e)e.remove();VT=null
 function vtOpenPractice(){const cfg={v:1,id:'Übungstest L'+lo()+(hi()>lo()?'–'+hi():''),from:lo(),to:hi(),pts:15,tol:'n',gen:true,gens:true,min:0,off:false,lock:1,scale:vtScale(15)};vtStart(cfg)}
 function vtStart(cfg){stopAll();setMusic('calm');if(!cfg.scale)cfg.scale=vtScale(cfg.pts);VT={cfg,run:vtLoadRun(cfg)};const run=VT.run&&!VT.run.done?VT.run:null;
  vtOverlay(`<div class="vts"><div class="vts-h"><div class="vts-crest">FBG</div><div><h1>Vokabeltest</h1><div class="vts-sub">${escH(cfg.id)} · Lektion ${cfg.from}${cfg.to>cfg.from?'–'+cfg.to:''} · ${cfg.pts} Punkte${cfg.min?' · '+cfg.min+' Minuten':''}</div></div></div>${vtBanner(cfg)}${vtSwitch(cfg)}
- <div class="vit" style="margin-top:14px"><h3>Hinweise</h3><ul style="margin:6px 0 0 18px;padding:0;font-size:15px;line-height:1.5"><li>${cfg.off?'<b>Dies ist ein echter Test.</b> Das Ergebnis wird bewertet; die Lehrkraft bestätigt die Note.':'<b>Dies ist eine Übung (Simulation).</b> Das Ergebnis wird nicht bewertet.'}</li><li>Übersetze ins Deutsche. Eine passende Bedeutung genügt. Artikel und Längenzeichen sind optional.</li><li>Bei Substantiven wählst du das Genus, bei manchen gibst du zusätzlich den Genitiv an.</li><li><b>Kleine Tippfehler</b> (vertauschte, fehlende oder doppelte Buchstaben) führen <b>nicht</b> zu Punktabzug. Sie werden im Ergebnis markiert.</li><li>Jede Abfrage zählt einen Punkt. Notenschlüssel: 1 ab ${cfg.scale[0]} · 2 ab ${cfg.scale[1]} · 3 ab ${cfg.scale[2]} · 4 ab ${cfg.scale[3]} · 5 ab ${cfg.scale[4]}.</li><li>Das Wechseln in andere Apps oder Tabs wird protokolliert.</li></ul></div>
+ ${vtHints(cfg)}
  <div class="vit"><label style="display:block;margin:6px 0">Vor- und Nachname<br><input id="vn" value="${escH(run?run.name:S.pupil||'')}" autocomplete="off" style="width:100%;padding:10px;font:inherit;border:2px solid #b8923a;border-radius:10px"></label>
  <label style="display:block;margin:6px 0">Klasse / Kurs<br><input id="vk" value="${escH(run?run.klasse:S.klasse||'')}" autocomplete="off" style="width:100%;padding:10px;font:inherit;border:2px solid #b8923a;border-radius:10px"></label>
  ${cfg.ph?`<label style="display:block;margin:6px 0">Startfreigabe (von der Lehrkraft)<br><input id="vp" type="password" autocomplete="off" style="width:100%;padding:10px;font:inherit;border:2px solid #b8923a;border-radius:10px"></label>`:''}<div id="verr" class="r" style="min-height:20px"></div>
@@ -834,7 +853,7 @@ function trVerifyConf(i){const pw=trPw();if(!pw)return;const t=TR[i],c=t.conf;al
 function trSheet(i){const t=TR[i];if(!t.conf){alert('Bitte zuerst die Note bestätigen.');return}dl(vtFileName(t.R,'html').replace('.html','_bestätigt.html'),vtDoc(t.R),'text/html')}
 function trCsv(){const l=['Name;Klasse;Test;Datum;Punkte;Max;Note;Bestätigt;Pruefsumme;Tippfehler;TabWechsel;Dauer_s'];TR.forEach(t=>{const R=t.R,p=t.conf?t.conf.pts:vtPoints(t),n=vtNote(p,R.cfg.scale);l.push([R.name,R.klasse,R.cfg.id,fdate(R.end),p,R.max,n,t.conf?'ja':'nein',t.ok?'gueltig':'VERAENDERT',R.items.reduce((a,x)=>a+(x.mTol?1:0)+(x.nTol?1:0),0),R.tab,R.dur].map(x=>String(x).replace(/;/g,',')).join(';'))});dl('Vokabeltest_Ergebnisse.csv','\ufeff'+l.join('\n'),'text/csv')}
 async function trLoad(files){for(const f of files){try{const R=vtParse(await f.text());if(!R.items||!R.hash)throw 0;TR.push({R,ok:vtCheck(R),ov:new Set(R.conf&&R.conf.ov||[]),conf:R.conf||null,open:false,file:f.name})}catch(e){alert('Datei nicht lesbar: '+f.name)}}trRender()}
-function saveSet(){S.name=$('#nm').value.trim();S.pet=$('#pt').value;S.pupil=$('#pu').value.trim();S.vac=$('#v').checked;S.fx=$('#fx').checked;S.intro=$('#ri').checked;
+function saveSet(){S.name=$('#nm').value.trim();S.pet=$('#pt').value;S.pupil=$('#pu').value.trim();S.vac=$('#v').checked;S.fx=$('#fx').checked;S.intro=$('#ri').checked;S.ov=($('#ov').value||'').trim();if(/^\s*javascript:/i.test(S.ov))S.ov='';
  if(!LOCK){const rd=n=>document.querySelector('input[name='+n+']:checked').value;const s=rd('sc');const f=+$('#f').value,t=+$('#t').value;S.mode=rd('md');S.sc=s;
   if(s==='one'){S.from=S.to=f;S.cum=false}else if(s==='range'){S.from=Math.min(f,t);S.to=Math.max(f,t);S.cum=false}else{S.from=1;S.to=t;S.cum=true}}save();home()}
 function teacher(){document.title='Ludus Magnus · Lehrkraft';$('#ttl').textContent='Ludus Magnus · Lehrkraft';
@@ -842,11 +861,12 @@ function teacher(){document.title='Ludus Magnus · Lehrkraft';$('#ttl').textCont
  <div class="seg">${Object.entries(MODES).map(([k,v])=>`<label><input type="radio" name="tm" value="${k}" ${k==='mix'?'checked':''}><span>${v}</span></label>`).join('')}</div>
  <label>Lektionen <input id="a" type="number" value="1" style="width:70px"> bis <input id="b" type="number" value="6" style="width:70px"></label>
  <label><input type="checkbox" id="k"> alles von Lektion 1 bis zur oberen Lektion</label>
+ <label>Stufe <select id="sl"><option value="l">leicht</option><option value="m">mittel</option><option value="s">schwer</option></select> · Übersichtsseite (optional) <input id="ul" placeholder="https://…" style="width:100%"></label>
  <button class="p" onclick="mk()">Link erzeugen</button><textarea id="lk" readonly onclick="this.select()"></textarea></div>
  <div class="card"><h2>Berichte der Klasse</h2><div class="sub">Pro Zeile ein Bericht-Code der Schüler.</div><textarea id="in"></textarea>
  <button class="p" onclick="agg()">Auswerten</button> <button onclick="csv()">CSV laden</button><div id="out" style="overflow-x:auto"></div></div>`;
  m.innerHTML+=vtGenHTML()+vtRevHTML();const tf=document.getElementById('tr_f');if(tf)tf.onchange=e=>trLoad(e.target.files)}
-function mk(){const u=location.href.split(/[?#]/)[0];$('#lk').value=`${u}?von=${$('#a').value}&bis=${$('#b').value}&kum=${$('#k').checked?1:0}&m=${document.querySelector('input[name=tm]:checked').value}`}
+function mk(){const u=location.href.split(/[?#]/)[0];$('#lk').value=`${u}?von=${$('#a').value}&bis=${$('#b').value}&kum=${$('#k').checked?1:0}&m=${document.querySelector('input[name=tm]:checked').value}&stufe=${$('#sl').value}${$('#ul').value.trim()?'&ue='+encodeURIComponent($('#ul').value.trim()):''}`}
 let ROWS=[];const CATS=['Vokabeln','Nomen','Pronomen','Verben','Stammformen'];
 function agg(){ROWS=[];$('#in').value.split(/\s+/).filter(Boolean).forEach(c=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(c))));ROWS.push(o)}catch(e){}});
  const q=v=>v&&v[0]?Math.round(v[1]/v[0]*100):null;const cl=x=>x===null?'':x<60?'low':x<80?'mid':'hi';
