@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2b3a67">
+<title>Versfüße – Lernapp</title><style>
+:root{--J:#2f6fdb;--T:#d9483b;--D:#2e9e5b;--A:#8e4ec6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#eef1f7;color:#1d2433}
+header{background:linear-gradient(135deg,#2b3a67,#5b3f8c);color:#fff;padding:14px 10px 10px;text-align:center}
+header h1{margin:0;font-size:1.3em}header p{margin:3px 0 8px;opacity:.85;font-size:.85em}
+nav{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}nav button{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#ffffff30;color:#fff;font-size:.95em;cursor:pointer;touch-action:manipulation}
+nav button.on{background:#fff;color:#2b3a67;font-weight:700}
+main{max-width:780px;margin:0 auto;padding:10px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002;border-top:6px solid var(--c,#999)}
+.card h2{margin:0 0 4px;color:var(--c)}
+.merk{background:color-mix(in srgb,var(--c) 12%,white);border-radius:10px;padding:10px;margin:8px 0}
+.verse{display:flex;flex-wrap:wrap;margin:12px 0;align-items:flex-end}
+.foot{display:flex;padding:6px 4px;margin:3px 2px;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,white);border:1px dashed color-mix(in srgb,var(--c) 40%,white)}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:30px;padding:0 3px;transition:transform .15s}
+.dot{border-radius:50%;background:var(--c);margin-bottom:5px}.dot.X{width:22px;height:22px}.dot.x{width:10px;height:10px;opacity:.55}
+.col.X .syl{font-weight:800;color:var(--c)}.col.pulse{transform:translateY(-10px) scale(1.25)}
+.src{font-size:.82em;color:#667}
+.btn{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--c,#2b3a67);color:#fff;font-size:1em;cursor:pointer;margin:4px 4px 4px 0;touch-action:manipulation}
+.btn.light{background:#e4e8f2;color:#223}
+.tap{display:inline-flex;flex-direction:column;align-items:center;margin:4px;padding:10px 8px;min-width:46px;min-height:60px;border:2px solid #ccd;border-radius:12px;cursor:pointer;background:#fafbff;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-size:1.1em}
+.tap.s{background:#ffe9a8;border-color:#e0a800;font-weight:800}.tap.ok{background:#c9efd3;border-color:#2e9e5b}.tap.bad{background:#f7c9c9;border-color:#d9483b}
+.tap i{font-style:normal;font-size:.7em;color:#889;margin-top:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.opt{min-height:56px;border:0;border-radius:14px;color:#fff;font-size:1.05em;font-weight:600;cursor:pointer;touch-action:manipulation}
+.opt:disabled{opacity:.55}
+.fb{margin-top:10px;padding:10px;border-radius:10px;background:#f1f3fa}.fb.good{background:#d9f3e1}.fb.no{background:#fbdcdc}
+.score{font-weight:600;margin-bottom:4px}.bar{height:10px;background:#e1e5f0;border-radius:6px;overflow:hidden;margin:3px 0 8px}.bar div{height:100%;background:linear-gradient(90deg,#2f6fdb,#8e4ec6)}
+.bigword{font-size:2em;text-align:center;margin:14px 0;font-weight:700}
+.pad{display:flex;gap:10px;margin:10px 0}.pad button{flex:1;min-height:70px;border:2px solid #ccd;border-radius:14px;background:#fafbff;font-size:1.1em;cursor:pointer;touch-action:manipulation}
+.slots{display:flex;gap:6px;flex-wrap:wrap;min-height:50px;padding:8px;background:#f1f3fa;border-radius:10px;align-items:flex-end}
+.flash{min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.3em;background:#f6f7fc;border-radius:14px;padding:12px;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;text-align:left;font-size:.92em}
+</style></head><body>
+<header><h1>🎵 Versfüße verstehen</h1><p>Jambus · Trochäus · Daktylus · Anapäst</p>
+<nav id="nav"></nav></header><main id="app"></main>
+<script>
+const F={
+J:{n:"Jambus",c:"var(--J)",sz:2,sym:"xX",wort:"Ge-HEN · Na-TUR · Ver-STAND",merk:"Wie ein Herzschlag: erst leise, dann laut. Die Betonung „steigt“ auf.",bild:"Stufe nach oben 🪜"},
+T:{n:"Trochäus",c:"var(--T)",sz:2,sym:"Xx",wort:"HA-se · LIE-be · TISCH-chen",merk:"Erst der Schlag, dann ein Ausklingen. Die Betonung „fällt“ ab.",bild:"Ball, der fällt ⚽"},
+D:{n:"Daktylus",c:"var(--D)",sz:3,sym:"Xxx",wort:"KÖ-ni-gin · WAN-de-rer",merk:"Ein Schlag, zwei Schwächen – wie ein Finger mit drei Gliedern (gr. daktylos = Finger).",bild:"Finger ☝️: dick, dünn, dünn"},
+A:{n:"Anapäst",c:"var(--A)",sz:3,sym:"xxX",wort:"Me-lo-DIE · Ka-va-LIER",merk:"Umgekehrter Daktylus: zwei leise Silben „nehmen Anlauf“, dann der Schlag.",bild:"Anlauf und Sprung 🏃"}};
+const V=[
+{m:"J",a:"Goethe, Iphigenie auf Tauris",t:"Heraus in eure Schatten, rege Wipfel",s:"He RAUS in EU re SCHAT ten RE ge WIP fel".split(" "),p:"xXxXxXxXxXx"},
+{m:"J",a:"Goethe, Faust (Zueignung)",t:"Ihr naht euch wieder, schwankende Gestalten",s:"Ihr NAHT euch WIE der SCHWAN ken de ge STAL ten".split(" ").map(x=>x),p:"xXxXxXxXxXx"},
+{m:"J",a:"Goethe, Willkommen und Abschied",t:"Es schlug mein Herz, geschwind zu Pferde",s:"Es schlug mein Herz ge schwind zu Pfer de".split(" "),p:"xXxXxXxXx"},
+{m:"T",a:"Schiller, Das Lied von der Glocke",t:"Fest gemauert in der Erden",s:"Fest ge mau ert in der Er den".split(" "),p:"XxXxXxXx"},
+{m:"T",a:"Goethe, Heidenröslein",t:"Sah ein Knab ein Röslein stehn",s:"Sah ein Knab ein Rös lein stehn".split(" "),p:"XxXxXxX"},
+{m:"T",a:"Goethe, Heidenröslein",t:"Röslein auf der Heiden",s:"Rös lein auf der Hei den".split(" "),p:"XxXxXx"},
+{m:"D",a:"Goethe, Egmont (Klärchens Lied)",t:"Freudvoll und leidvoll, gedankenvoll sein",s:"Freud voll und leid voll ge dan ken voll sein".split(" "),p:"XxxXxxXxxX"},
+{m:"D",a:"Goethe, Egmont (Klärchens Lied)",t:"Himmelhoch jauchzend, zum Tode betrübt",s:"Him mel hoch jauch zend zum To de be trübt".split(" "),p:"XxxXxxXxxX"},
+{m:"A",a:"Schiller, Der Taucher",t:"Und es wallet und siedet und brauset und zischt",s:"und es wal let und sie det und brau set und zischt".split(" "),p:"xxXxxXxxXxxX"},
+{m:"A",a:"Schiller, Die Bürgschaft",t:"Zu Dionys, dem Tyrannen, schlich",s:["Zu","Dio","nys","dem","Ty","ran","nen","schlich"],p:"xxXxxXxX"}];
+V[1].s="Ihr naht euch wie der schwan ken de ge stal ten".split(" ");
+const W=[["Verstand","J","Ver-stand"],["Natur","J","Na-tur"],["Gebot","J","Ge-bot"],["Gesang","J","Ge-sang"],["Geduld","J","Ge-duld"],["Hase","T","Ha-se"],["Liebe","T","Lie-be"],["Hände","T","Hän-de"],["Wiese","T","Wie-se"],["Sonne","T","Son-ne"],["Königin","D","Kö-ni-gin"],["Wanderer","D","Wan-de-rer"],["Fröhlichkeit","D","Fröh-lich-keit"],["Fürsorge","D","Für-sor-ge"],["Melodie","A","Me-lo-die"],["Kavalier","A","Ka-va-lier"],["Elefant","A","E-le-fant"],["Papagei","A","Pa-pa-gei"]];
+const NAV=[["lern","Lernen"],["hoer","🔊 Hören"],["wort","Wörter"],["quiz","Verse"],["scan","Skandieren"],["bau","Bauen"],["karte","Karten"],["fort","📊 Fortschritt"]];
+const app=document.getElementById('app');let uid=0,cur=null,mark=[],AC=null,session={};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let ST={};try{ST=JSON.parse(localStorage.getItem('vf')||'{}')}catch(e){}
+function rec(mode,m,ok){const k=mode+'|'+m;ST[k]=ST[k]||[0,0];ST[k][1]++;if(ok)ST[k][0]++;session[mode]=session[mode]||[0,0];session[mode][1]++;if(ok)session[mode][0]++;try{localStorage.setItem('vf',JSON.stringify(ST))}catch(e){}}
+function sess(mode){const s=session[mode]||[0,0];return `<div class="score">Diese Runde: ${s[0]} / ${s[1]} richtig</div><div class="bar"><div style="width:${s[1]?s[0]/s[1]*100:0}%"></div></div>`}
+function show(t){document.getElementById('nav').innerHTML=NAV.map(n=>`<button class="${n[0]==t?'on':''}" onclick="show('${n[0]}')">${n[1]}</button>`).join("");({lern,hoer,wort,quiz,scan,bau,karte,fort})[t]();}
+function verse(v,id){const f=F[v.m],sz=f.sz;let h=`<div class="verse" id="${id}" style="--c:${f.c}">`;
+for(let i=0;i<v.s.length;i+=sz){h+='<div class="foot">';for(let j=i;j<Math.min(i+sz,v.s.length);j++){const k=v.p[j];h+=`<div class="col ${k}"><div class="dot ${k}"></div><div class="syl">${v.s[j]}</div></div>`}h+='</div>'}return h+'</div>'}
+function tone(p,onstep){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();}catch(e){return}
+const t0=AC.currentTime+.05;p.split("").forEach((c,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=c=="X"?880:330;const t=t0+i*.36,d=c=="X"?.22:.08,vol=c=="X"?.6:.12;
+g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);if(onstep)setTimeout(()=>onstep(i),i*360)})}
+function say(txt){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';u.rate=.8;speechSynthesis.speak(u)}}catch(e){}}
+function pulse(id){return i=>{const c=document.querySelectorAll('#'+id+' .col')[i];if(c){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),240)}}}
+function playV(id,vi){tone(V[vi].p,pulse(id));setTimeout(()=>say(V[vi].t),V[vi].p.length*360+300)}
+function rep(m,n){return F[m].sym.repeat(n)}
+function lern(){let h=`<div class="card" style="--c:#555"><b>Legende:</b> großer Punkt = betont (Hebung, hoher Ton) · kleiner Punkt = unbetont (Senkung, tiefer Ton) · gestrichelter Rahmen = ein Versfuß.</div>`;
+for(const k in F){const f=F[k];h+=`<div class="card" style="--c:${f.c}"><h2>${f.n}</h2><div class="src">${f.bild}</div>${verse({m:k,s:f.wort.split(" · ")[0].split("-"),p:f.sym},'e'+k+uid)}<div class="merk">💡 ${f.merk}<br><b>Merkwörter:</b> ${f.wort}</div><button class="btn" onclick="tone('${rep(k,4)}')">🔊 Takt hören</button>`;
+V.forEach((v,i)=>{if(v.m==k){const id='v'+(uid++);h+=verse(v,id)+`<div class="src">${v.a}</div><button class="btn light" onclick="playV('${id}',${i})">▶ Rhythmus & Vorlesen</button>`}});h+='</div>'}
+app.innerHTML=h}
+let hp=null;
+function hoer(){const m=rnd(Object.keys(F));hp=m;
+app.innerHTML=`<div class="card" style="--c:#2b3a67"><h2>🔊 Takt erkennen</h2><p>Hohe, laute Töne = betont. Tiefe, leise = unbetont. Welcher Versfuß wiederholt sich?</p>${sess('hoer')}<button class="btn" onclick="tone(rep(hp,4))">▶ Anhören</button><button class="btn light" onclick="tone(rep(hp,4))">↻ Nochmal</button>
+<div class="opts">${Object.keys(F).map(k=>`<button class="opt" style="background:${F[k].c}" onclick="ansH('${k}')">${F[k].n}</button>`).join("")}</div><div id="fb"></div></div>`;setTimeout(()=>tone(rep(m,4)),200)}
+function ansH(k){const ok=k==hp;rec('hoer',hp,ok);document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'no'}">${ok?"✅ Richtig!":"❌ Es war: <b>"+F[hp].n+"</b>."} ${F[hp].merk}</div>`+verse({m:hp,s:Array.from(rep(hp,4)).map((c,i)=>i+1+""),p:rep(hp,4)},'h'+(uid++))+`<button class="btn light" onclick="tone(rep(hp,4))">🔊 Zur Kontrolle nochmal</button><button class="btn" onclick="hoer()">Weiter ▶</button>`;session.hoer=session.hoer}
+let cw=null;
+function wort(){cw=rnd(W);app.innerHTML=`<div class="card" style="--c:#2b3a67"><h2>Wörter betonen</h2>${sess('wort')}<div class="bigword">${cw[0]}</div><button class="btn light" onclick="say(cw[0])">🔊 Wort sprechen</button><p>Welchem Versfuß entspricht die Betonung des Wortes?</p>
+<div class="opts">${Object.keys(F).map(k=>`<button class="opt" style="background:${F[k].c}" onclick="ansW('${k}')">${F[k].n}</button>`).join("")}</div><div id="fb"></div></div>`}
+function ansW(k){const ok=k==cw[1];rec('wort',cw[1],ok);document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'no'}">${ok?"✅ Richtig!":"❌ Richtig wäre: <b>"+F[cw[1]].n+"</b>."}</div>`+verse({m:cw[1],s:cw[2].split("-"),p:F[cw[1]].sym},'w'+(uid++))+`<button class="btn light" onclick="tone(F[cw[1]].sym)">🔊 Hören</button><button class="btn" onclick="wort()">Weiter ▶</button>`}
+let qi=0;
+function quiz(){qi=Math.floor(Math.random()*V.length);const v=V[qi];
+app.innerHTML=`<div class="card" style="--c:#2b3a67"><h2>Welcher Versfuß?</h2>${sess('quiz')}<p style="font-size:1.25em;font-style:italic">${v.t}</p><div class="src">${v.a}</div><button class="btn light" onclick="say(V[qi].t)">🔊 Vorlesen</button>
+<div class="opts">${Object.keys(F).map(k=>`<button class="opt" style="background:${F[k].c}" onclick="ansQ('${k}')">${F[k].n}</button>`).join("")}</div><div id="fb"></div></div>`}
+function ansQ(k){const v=V[qi],ok=k==v.m;rec('quiz',v.m,ok);document.querySelectorAll('.opt').forEach(b=>b.disabled=true);const id='q'+(uid++);
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'no'}">${ok?"✅ Richtig!":"❌ Richtig wäre: <b>"+F[v.m].n+"</b>."} ${F[v.m].merk}</div>`+verse(v,id)+`<button class="btn light" onclick="playV('${id}',${qi})">▶ Zur Kontrolle hören</button><button class="btn" onclick="quiz()">Weiter ▶</button>`}
+function scan(){cur=rnd(V);mark=cur.s.map(()=>0);
+app.innerHTML=`<div class="card" style="--c:#2b3a67"><h2>Betonungen finden</h2>${sess('scan')}<p>Tippe auf alle <b>betonten</b> Silben. Sprich den Vers leise mit.</p><button class="btn light" onclick="say(cur.t)">🔊 Vers anhören</button><div id="sy">${cur.s.map((s,i)=>`<div class="tap" onclick="tg(${i},this)">${s}<i>${i+1}</i></div>`).join("")}</div>
+<button class="btn" onclick="chk()">Prüfen</button><button class="btn light" onclick="scan()">Anderer Vers</button><div id="fb"></div></div>`}
+function tg(i,e){mark[i]=1-mark[i];e.classList.toggle('s')}
+function chk(){let ok=true;document.querySelectorAll('.tap').forEach((e,i)=>{const r=cur.p[i]=="X"?1:0;e.classList.remove('s');e.classList.add(r==mark[i]?'ok':'bad');if(r!=mark[i])ok=false});rec('scan',cur.m,ok);const f=F[cur.m],id='r'+(uid++);
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'no'}">${ok?"✅ Richtig!":"❌ Grün = stimmt, rot = Fehler."}<br>Das ist ein <b>${f.n}</b> (${f.bild}).</div>`+verse(cur,id)+`<button class="btn light" onclick="tone(cur.p,pulse('${id}'))">🔊 Betonung hören</button>`}
+let bm=null,bs=[];
+function bau(){bm=rnd(Object.keys(F));bs=[];draw()}
+function draw(){const n=F[bm].sz*3;app.innerHTML=`<div class="card" style="--c:#2b3a67"><h2>Versfuß bauen</h2>${sess('bau')}<p>Baue 3 Takte des <b>${F[bm].n}</b> (${F[bm].bild}).</p><div class="slots">${bs.map(c=>`<div class="dot ${c}" style="background:#2b3a67"></div>`).join("")}</div>
+<div class="pad"><button onclick="add('X')">⬤ betont</button><button onclick="add('x')">• unbetont</button><button onclick="bs.pop();draw()">⌫</button></div>
+<button class="btn" onclick="tone(bs.join(''))">🔊 Mein Muster hören</button><button class="btn" onclick="chkB()">Prüfen</button><button class="btn light" onclick="bau()">Neu</button><div id="fb"></div></div>`}
+function add(c){if(bs.length<F[bm].sz*3){bs.push(c);draw()}}
+function chkB(){const sol=rep(bm,3),ok=bs.join("")==sol;rec('bau',bm,ok);document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'no'}">${ok?"✅ Richtig!":"❌ Nicht ganz. Lösung:"}</div>`+verse({m:bm,s:Array.from(sol).map((c,i)=>i+1+""),p:sol},'b'+(uid++))+`<button class="btn light" onclick="tone('${sol}')">🔊 Lösung hören</button><button class="btn" onclick="bau()">Weiter ▶</button>`}
+let kc=null,kopen=false;
+function karte(){kc=rnd(V);kopen=false;kdraw()}
+function kdraw(){app.innerHTML=`<div class="card" style="--c:#2b3a67"><h2>Karteikarten</h2><p>Überlege erst, dann umdrehen – und bewerte dich selbst ehrlich.</p><div class="flash" onclick="kopen=true;kdraw()">${kopen?`<div><b style="color:${F[kc.m].c}">${F[kc.m].n}</b><br><span class="src">${F[kc.m].bild}</span>`+verse(kc,'k'+(uid++))+`</div>`:`<i>${kc.t}</i>`}</div>
+${kopen?`<button class="btn" style="--c:#2e9e5b" onclick="rate(1)">✅ Gewusst</button><button class="btn" style="--c:#d9483b" onclick="rate(0)">❌ Nicht gewusst</button><button class="btn light" onclick="tone(kc.p)">🔊</button>`:`<button class="btn" onclick="kopen=true;kdraw()">Umdrehen</button><button class="btn light" onclick="say(kc.t)">🔊 Vorlesen</button>`}${sess('karte')}</div>`}
+function rate(ok){rec('karte',kc.m,!!ok);karte()}
+function fort(){const modes={hoer:"Hören",wort:"Wörter",quiz:"Verse",scan:"Skandieren",bau:"Bauen",karte:"Karten"};let h=`<div class="card" style="--c:#2b3a67"><h2>📊 Selbstkontrolle</h2><p class="src">Gespeichert auf diesem Gerät. Rot = noch üben.</p><table><tr><th>Übung</th>${Object.values(F).map(f=>`<th style="color:${f.c}">${f.n}</th>`).join("")}</tr>`;
+for(const m in modes){h+=`<tr><td>${modes[m]}</td>`+Object.keys(F).map(k=>{const s=ST[m+'|'+k];if(!s)return '<td>–</td>';const p=Math.round(s[0]/s[1]*100);return `<td style="color:${p>=80?'#2e9e5b':p>=50?'#c98a00':'#d9483b'};font-weight:700">${p}% <span class="src">(${s[1]})</span></td>`}).join("")+'</tr>'}
+let tt=0,tc=0,weak=null,wp=101;for(const k in ST){tt+=ST[k][1];tc+=ST[k][0]}
+for(const k in F){let a=0,b=0;for(const m in modes){const s=ST[m+'|'+k];if(s){a+=s[0];b+=s[1]}}if(b>=3&&a/b*100<wp){wp=a/b*100;weak=k}}
+h+=`</table><p><b>Gesamt:</b> ${tc} von ${tt} richtig${tt?` (${Math.round(tc/tt*100)} %)`:''}</p>${weak?`<div class="merk" style="--c:${F[weak].c}">Übe als Nächstes den <b>${F[weak].n}</b> (${Math.round(wp)} % richtig).</div>`:''}<button class="btn light" onclick="if(confirm('Fortschritt löschen?')){ST={};session={};try{localStorage.removeItem('vf')}catch(e){}fort()}">Zurücksetzen</button></div>`;app.innerHTML=h}
+show('lern')
+</script></body></html>
