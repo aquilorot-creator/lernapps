@@ -84,14 +84,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 .duelov.side .tmw{width:5px;height:auto}.duelov.side .tmw i{width:100%;height:100%}
 .dx{margin:0;padding:6px 12px;min-height:34px;font-size:13px;border-color:#f7e9c0;color:#f7e9c0;background:transparent;border-radius:8px;align-self:center}
 
-.dsvg{width:100%;height:100%;display:block}.band{flex:0 0 clamp(110px,26vh,260px);min-height:0;overflow:hidden;position:relative;background:#2a2118;display:flex;flex-direction:column}.band .dsvg{flex:1 1 0;min-height:0;height:0;width:100%}
+.dsvg{width:100%;height:100%;display:block}.band{flex:1 1 0;min-height:0;overflow:hidden;position:relative;background:#2a2118;display:flex;flex-direction:column}.band .dsvg{flex:1 1 0;min-height:0;height:0;width:100%}
 .bmeta{display:flex;align-items:center;gap:8px;padding:3px 8px;background:#2a2118}.bmeta .tmw{flex:1}.drow{flex:1;display:flex;min-height:0}
 .anx{transition:transform .9s ease-in-out}.pull{animation:pullk .55s ease-in-out infinite alternate;transform-origin:0 100px}@keyframes pullk{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}
 .oar{transform-origin:0 0;animation:oark .9s ease-in-out infinite alternate}@keyframes oark{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 .sail{animation:sailk 2.6s ease-in-out infinite alternate}@keyframes sailk{from{transform:skewX(-2deg)}to{transform:skewX(3deg)}}
 .wv{animation:snd 1.1s linear infinite}.inx.win{animation:win .5s ease-in-out infinite}
 .anmsg{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:clamp(20px,5vw,34px);font-weight:bold;color:#ffd45a;text-shadow:0 2px 6px #000;pointer-events:none}
-.band.big{flex-basis:clamp(130px,32vh,290px)}
+.band.big{flex-basis:0}.duelov>.dh~.band{flex:2 1 0}.duelov>.drow{flex:1 1 0}
 #intro{position:fixed;inset:0;z-index:90;color:#fff;font-family:Georgia,"Times New Roman",serif;overflow:hidden;background:linear-gradient(180deg,#0b1340 0%,#2c2468 32%,#8a3f7a 58%,#e8704a 80%,#ffc46b 100%);animation:ifade .7s ease-out}
 #intro.out{animation:iout .55s ease-in forwards}@keyframes ifade{from{opacity:0}to{opacity:1}}@keyframes iout{to{opacity:0;transform:scale(1.06)}}
 .introc{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top" "art" "bot";text-align:center;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));gap:4px}
@@ -357,7 +357,7 @@ const nla2=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 function distract(c,cands,n=DN()){let u=uniq(cands.filter(x=>x&&x!==c));if(S.lvl==='m'||S.lvl==='s'){const cc=nla2(c);u=u.map(x=>[osa(nla2(x),cc)+Math.random()*1.5,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(S.lvl==='m')u=shuf(u.slice(0,Math.max(n*3,12)));return u.slice(0,n)}return shuf(u).slice(0,n)}
 const part=(d,i)=>(d.l.split(', ')[i]||'');
 const strip=s=>s.replace(/\s*\([^)]*\)/g,'').trim();
-const E=[];const FM={};
+const F1MIN=25,F2MIN=36;const E=[];const FM={};
 TB.forEach((t,ti)=>{const cap=t.c.replace(/\s*\(.*$/,'');const nm=cap.includes(': ')?cap.split(': ').pop():cap;
  t.r.forEach((r,ri)=>r[1].forEach((cell,ci)=>{const forms=cell.split(' / ').map(strip).filter(x=>x&&!/^[–-]$/.test(x));if(!forms.length)return;
   const col=t.h[ci];let lab,lem,cls;
@@ -367,7 +367,7 @@ TB.forEach((t,ti)=>{const cap=t.c.replace(/\s*\(.*$/,'');const nm=cap.includes('
   else if(t.g===7){const vb=cap.split(':')[0];const TN={'Konj. Präs.':'Konjunktiv Präsens','Konj. Impf.':'Konjunktiv Imperfekt','Konj. Perf.':'Konjunktiv Perfekt','Konj. Plusq.':'Konjunktiv Plusquamperfekt','Präs. Passiv':'Präsens Passiv'};const tn=TN[col]||col.replace(/^Futur I$/,'Futur');lab=tn+(/Passiv/.test(tn)||vb==='fierī'?'':' Aktiv')+' '+r[0];lem=vb;cls=vb}
   else if(t.g===8){lab='Präsens Deponens '+r[0];lem=col.replace(/\s*\(.*\)/,'');cls='Deponens'}
   else{lab=cap+' '+r[0];const mm=col.match(/^(.*?Konj\.)(.*)$/);cls=mm[1];lem=mm[2]}
-  const e={ti,g:t.g,forms,lab,lem,cls,ri,ci,tab:t,ml:t.m[ri][ci]};E.push(e);forms.forEach(f=>(FM[f]||(FM[f]=[])).push(e))}))});
+  const f1=t.g===7?col==='Futur I':/^Futur (Aktiv|Passiv)/.test(t.c),f2=t.g===7?col==='Futur II':/^Futur II /.test(t.c);const e={ti,g:t.g,forms,lab,lem,cls,ri,ci,tab:t,f1,f2,ml:f2?Math.max(F2MIN,t.m[ri][ci]):f1?Math.max(F1MIN,t.m[ri][ci]):t.m[ri][ci]};E.push(e);forms.forEach(f=>(FM[f]||(FM[f]=[])).push(e))}))});
 const enabled=()=>{const gf=GF[S.mode];const all=E.filter(e=>e.ml<=hi()&&(!gf||gf.includes(e.g))),nw=all.filter(e=>e.ml>=lo());return nw.length&&(nw.length===all.length||Math.random()<.6)?nw:all};
 const CAT={1:'Nomen',2:'Nomen',3:'Pronomen',4:'Verben',5:'Verben',6:'Verben',7:'Verben',8:'Verben'};
 const GG=g=>g<=2?1:g;
@@ -378,7 +378,7 @@ function qForm(){const en=enabled();if(!en.length)return null;const e=rnd(en),f=
  const sub=e.g<4?'Kasus, Numerus'+(e.g>1?', Genus':'')+'?':'Tempus, Modus, Genus, Person?';
  return{cat:CAT[e.g],p:f,s:sub,a:e.lab,o:shuf([e.lab,...o])}}
 function qBilden(){const en=enabled().filter(e=>e.lem);if(!en.length)return null;const e=rnd(en);const a=e.forms[0];
- const sib=e.tab.r.map(r=>r[1][e.ci]).concat(e.tab.r[e.ri][1]).map(c=>c&&strip(c.split(' / ')[0]));
+ const sib=e.tab.r.map(r=>r[1][e.ci]).concat(e.tab.r[e.ri][1].filter((c,k)=>k===e.ci||(hi()>=F1MIN||!(e.tab.g===7?e.tab.h[k]==='Futur I':/^Futur (Aktiv|Passiv)/.test(e.tab.c)))&&(hi()>=F2MIN||!(e.tab.g===7?e.tab.h[k]==='Futur II':/^Futur II /.test(e.tab.c))))).map(c=>c&&strip(c.split(' / ')[0]));
  const o=distract(a,shuf(sib)).filter(x=>!e.forms.includes(x)&&x!=='–'&&x!=='-');if(o.length<3)return null;
  return{cat:CAT[e.g],p:e.lem+' → '+e.lab,s:'Bilde die Form',a:a,o:shuf([a,...o.slice(0,DN())])}}
 function qPron(){const en=enabled().filter(e=>e.g===3);if(!en.length)return null;const all=E.filter(e=>e.g===3);const e=rnd(en),f=rnd(e.forms);
@@ -389,7 +389,7 @@ function qKlasse(){const en=enabled().filter(e=>e.g>=4&&e.g<=6);if(!en.length)re
  const valid=new Set(FM[f].filter(x=>x.g>=4&&x.g<=6).map(x=>x.cls));const names=uniq(E.filter(x=>x.g>=4&&x.g<=6).map(x=>x.cls));
  const o=distract(e.cls,names.filter(n=>!valid.has(n)));if(o.length<3)return null;
  return{cat:'Verben',p:f,s:'Zu welcher Konjugation gehört das Verb?',a:e.cls,o:shuf([e.cls,...o])}}
-function qLf(){const p=pool().filter(d=>FXW[D.indexOf(d)]&&(S.mode==='decl'?d.w!=='Verb':S.mode==='konj'?d.w==='Verb':true));if(!p.length)return null;const d=pick(p,1)[0],fs=FXW[D.indexOf(d)];
+function qLf(){const p=pool().filter(d=>FXW[D.indexOf(d)]&&(S.mode==='decl'?d.w!=='Verb':S.mode==='konj'?d.w==='Verb':true));if(!p.length)return null;const d=pick(p,1)[0],okF=i=>(hi()>=F1MIN||!/^Futur I /.test(LB[i]))&&(hi()>=F2MIN||!/^Futur II /.test(LB[i])),fs=FXW[D.indexOf(d)].map(x=>[x[0],x[1].filter(okF)]).filter(x=>x[1].length);if(!fs.length)return null;
  const [f,ids]=rnd(fs);const valid=new Set(ids.map(i=>LB[i]));const a=LB[rnd(ids)];
  const o=distract(a,fs.flatMap(x=>x[1]).map(i=>LB[i]).filter(l=>!valid.has(l)));if(o.length<3)return null;
  return{w:d,cat:d.w==='Verb'?'Verben':'Nomen',p:f,s:'Form von „'+d.h+'“ – welche?',a:a,o:shuf([a,...o])}}
