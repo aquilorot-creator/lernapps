@@ -41,7 +41,7 @@ header h1{margin:0;font-size:21px;letter-spacing:.2px}header small{display:block
 .ptabs button{border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 14px;border-radius:20px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px}
 .ptabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pd{width:9px;height:9px;border-radius:50%;display:inline-block}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:6px 0 16px}
 .num{border-radius:14px;padding:14px;background:var(--soft);border:1px solid var(--line)}
 .num span{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.7px}
 .num b{display:block;font-size:34px;line-height:1.1;margin-top:4px;color:var(--head)}.num em{font-size:12px;color:var(--mut);font-style:normal}
@@ -94,67 +94,511 @@ footer b{color:var(--head)}
 <section id="s4" hidden><div class="card"><h2>Nachtmodus &amp; Low Light</h2><div class="sub">Nachtmodi (SuperNight, Low-Light-Video) sind Sonderbetriebsarten. D-Log M, D-Log und HDR sind dort meist nicht wählbar. Alternative: Log mit höherem ISO und Rauschminderung im Schnitt.</div></div><div id="nightOut"></div></section>
 <section id="s3" hidden><div id="tipOut"></div></section>
 </div>
-<footer><b>BENEFACTA.DE</b> · Die Hersteller nennen die meisten Werte nicht offiziell. Sie stammen aus Sony- und DJI-Hilfeseiten, CineD-Labortests, Fachcharts und Praxistests; „abgeleitet“ heißt: aus dem Sony-Faktor berechnet (S-Log3 ×8, S-Cinetone ×1,25). Vor wichtigen Drehs per Testclip mit Deckel prüfen.<br><button class="btn" onclick="window.print()">Drucken / als PDF speichern</button></footer>
+<footer><b>BENEFACTA.DE</b> · Die Hersteller nennen die meisten Werte nicht offiziell. Sie stammen aus Sony- und DJI-Hilfeseiten, CineD-Labortests, Fachcharts und Praxistests; „abgeleitet“ heißt: aus dem Sony-Faktor berechnet (S-Log3 ×8, S-Cinetone ×1,25). Quellen u. a.: CineD-Labortest A7R VI, slashCAM, DJI-Datenblätter, Heliguy. Vor wichtigen Drehs per Testclip mit Deckel prüfen.<br><button class="btn" onclick="window.print()">Drucken / als PDF speichern</button></footer>
 <nav class="bnav" id="bnav"><button data-n="1" onclick="tab(1)"><span>📷</span>Kameras</button><button data-n="2" onclick="tab(2)"><span>🎚️</span>ISO-Check</button><button data-n="4" onclick="tab(4)"><span>🌙</span>Nacht</button><button data-n="3" onclick="tab(3)"><span>💡</span>Tipps</button></nav>
 <script>
 const C=[
-{id:'a7s3',b:'Sony',n:'A7S III',p:[
- {k:'S-Log3',lo:640,hi:12800,c:'G',t:'Flexible ISO. In Cine EI sind die Basiswerte 800 / 12800.'},
- {k:'S-Cinetone',lo:100,hi:2000,c:'G'},{k:'Ohne Bildprofil',lo:80,hi:1600,c:'G'}],
- tips:['Bei 12800 ist das Bild deutlich sauberer als bei 8000–10000. Springe direkt auf 12800.','Zu hell bei High Base: Blende schließen oder ND-Filter nutzen.','Cine EI sperrt auf Basis-ISO; Flexible ISO fügt Gain hinzu und kostet Dynamik.']},
-{id:'a74',b:'Sony',n:'A7 IV',p:[
- {k:'S-Log3',lo:800,hi:3200,c:'G'},{k:'S-Cinetone',lo:125,hi:500,c:'G'},{k:'Ohne Bildprofil',lo:100,hi:400,c:'G'}],
- tips:['High Base 3200 ist nur 2 Blenden über Low Base; Zwischenwerte wie 2500 meiden.','Bei Tageslicht auf 800 bleiben und mit ND belichten.']},
-{id:'a7v',b:'Sony',n:'A7 V',p:[
- {k:'S-Log3',lo:800,hi:8000,c:'G',t:'Sony nennt offiziell nur 800 als Basis; 8000 durch Close-Cap-Tests bestätigt. Bei 8000 ca. 1 Blende mehr Rauschen als bei 800.'},
- {k:'S-Cinetone',lo:125,hi:1250,c:'Y',t:'Abgeleitet: Faktor 1,25 aus 100 / 1000; ein Forenbeitrag nennt 1250.'},
- {k:'Ohne Bildprofil',lo:100,hi:1000,c:'Y',t:'Nur Foto belegt (nur elektronischer Verschluss).'}],
- tips:['S-Log3 800/8000: Zwischenbereich meiden.','Cinetone-Werte vor wichtigen Drehs per Testclip prüfen.']},
-{id:'a7r5',b:'Sony',n:'A7R V',p:[
- {k:'S-Log3',lo:800,hi:2500,c:'Y',t:'Faktor 8 aus 100 / 320 ergibt 800 / 2560; manche rechnen 3200. Testclip empfohlen.'},
- {k:'S-Cinetone',lo:125,hi:400,c:'Y',t:'Abgeleitet: Faktor 1,25 aus 100 / 320; nicht direkt gemessen.'},
- {k:'Ohne Bildprofil',lo:100,hi:320,c:'G'}],
- tips:['Testclip bei 2500 und 3200 vergleichen und den saubereren Wert merken.']},
-{id:'a7r6',b:'Sony',n:'A7R VI',p:[
- {k:'S-Log3',lo:800,hi:null,c:'Y',t:'Kein gesicherter High Base. Dual Gain Shooting: ISO 100–400 (in S-Log3 etwa 800–3200); CineD misst 14 Blenden bei ISO 800.'},
- {k:'S-Cinetone',lo:null,hi:null,c:'R',t:'Nicht belegt.'},
- {k:'Ohne Bildprofil',lo:null,hi:null,rng:'100–400',c:'Y',t:'Dual Gain Shooting: erlaubter Bereich ISO 100–400, keine zwei Basiswerte.'}],
- tips:['Dual Gain Shooting: nur 4K unter 50p/60p, Verschluss max. 1/4000 s, mehr Stromverbrauch, doppelter Rolling Shutter.','Menü: Belichtung/Farbe › Belichtung › Dual Gain Shooting. Standardmäßig aus.']},
-{id:'m4p',b:'DJI',n:'Mavic 4 Pro',p:[
- {k:'D-Log M',lo:100,hi:400,c:'G'},{k:'HLG / Normal',lo:100,hi:400,c:'G'},{k:'D-Log',lo:400,hi:1600,c:'G'}],
- tips:["Fusion mischt beide Stufen in den meisten Modi automatisch; feste Umschaltung nur in Modi ohne Fusion (z. B. Zeitlupe, hochauflösende Fotos).", "Nacht: Hauptkamera, 4K 24/30p, f/2.0, 1/50–1/60 s, ISO 400–800 als Start, bis 1600 oder 3200 nur wenn nötig; Tele-Kameras enden bei ISO 3200.", "Videoaktiv sieht die Mavic 4 Pro nicht als Nachtdrohne: In D-Log wirkt ISO 1600 deutlich verrauscht. Ein Reddit-Test sah dagegen zwischen ISO 1250 und 1600 keinen Anstieg. Testclip empfohlen.", "Tageslicht: ISO 100, Verschluss ca. doppelte Bildrate, ND-Filter anpassen."]},
-{id:'mini5',b:'DJI',n:'Mini 5 Pro',p:[
- {k:'D-Log M',lo:100,hi:null,c:'Y',t:'Natives ISO 100; D-Log M nur ISO 100–3200 (Normal bis 12800). Rauschen ab ISO 800 sichtbar, ISO 3200 weich. Dual Native ISO Fusion wird beworben, der Umschaltpunkt ist nicht veröffentlicht.'}],
- tips:['D-Log M bei gutem Licht auf ISO 100 halten und mit ND-Filter belichten.','Bei Nacht ISO 800 als praktische Obergrenze ansetzen; ISO 3200 ist nur Notlösung.','Bei wenig Licht lohnt Normal (bis ISO 12800) oft mehr als D-Log M.']},
-{id:'air3s',b:'DJI',n:'Air 3S',p:[{k:'D-Log M',lo:100,hi:null,c:'Y',t:'Natives ISO 100 (DJI-Empfehlung); D-Log M nur ISO 100–3200, Normal bis 12800. Zweite Stufe nicht dokumentiert.'}],
- tips:['Weitwinkelkamera (1 Zoll) für fast alles nutzen; ISO 100 mit ND-Filtern halten.','D-Log M endet bei ISO 3200, zwei Blenden früher als Normal; Log ist eine Gutlicht-Wahl.']},
-{id:'avata2',b:'DJI',n:'Avata 2',p:[{k:'D-Log M',lo:null,hi:null,c:'Y',t:'1/1.3-Zoll-Sensor mit beworbenem Dual Native ISO; Werte nicht veröffentlicht. ISO 100–25600 laut DJI.'}],tips:['ISO so niedrig wie möglich halten; ISO 100 mit ND-Filter bei Tageslicht.']},
-{id:'p4',b:'DJI',n:'Osmo Pocket 4',p:[{k:'D-Log',lo:400,hi:null,c:'G',t:'Natives ISO 400; ISO 800 in der Praxis praktisch rauschfrei (eigene Erfahrung). Ab ISO 1600 Detailverluste.'}],tips:["ISO 400–800 sind in D-Log die sichere Zone.", "Leicht heller belichten (etwa +1 EV) senkt das Rauschen in den Schatten; ETTR wirkt am besten bei Basis-ISO.", "Rec.709 geht bis ISO 50 herunter."]},
-{id:'p4p',b:'DJI',n:'Osmo Pocket 4P',p:[{k:'D-Log2',lo:1600,hi:null,c:'Y',t:'Weitwinkel 20 mm, LOFIC-Sensor. Widerspruch: CineD nennt natives ISO 1600, PetaPixel Basis-ISO 100 (D-Log: 400). Per Testclip klären.'},{k:'D-Log',lo:400,hi:null,c:'G',t:'Tele 60 mm; natives ISO 400 laut CineD. Minimum in D-Log ist ISO 400.'}],tips:["Weitwinkel: ISO 1600 in D-Log2; Auto-ISO startet in D-Log2 bei 400 (Firmware v01.02.11.49 vom 09.11.2026).", "Video-ISO: Weitwinkel 100–25600, Tele 50–12800. Der Low-Light-Video-Modus erreicht am Weitwinkel ISO 51200 (4K/1080p, 24/25/30 fps).", "Nachtmodus: max. 30 fps, kein D-Log, D-Log2 oder HDR; Videoaktiv bewertet Lowlight mit „sehr gut“.", "Bei hellem Kontrast zeigte ISO 1600 laut Freewell mehr Schattenrauschen als ISO 100/400. Niedriges ISO ist die Gutlicht-Wahl.", "Die Umschaltung zwischen Kameras ist in D-Log2 gesperrt; für das Tele erst im Menü auf D-Log wechseln (Basis dann 400)."]},
-{id:'a5p',b:'DJI',n:'Osmo Action 5 Pro',p:[{k:'D-Log M',lo:null,hi:null,ok:800,c:'G',t:'ISO 800 in D-Log M unkritisch (eigene Erfahrung). Natives ISO nicht veröffentlicht. Nachttauglich: ISO 100–51200 wählbar; DJI empfiehlt für Nacht manuell ISO 100–12800 bei mind. 1/200 s.'}],tips:['Nacht: Standardvideo bei beleuchteten Straßen, SuperNight in dunkleren Szenen (nur Normal 8bit, kein D-Log M).','Für Dunkelheit mit Kontrolle: Modus M, ISO 100–12800, Verschluss 1/200 s oder kürzer.','PCMag sieht D-Log M bei wenig Licht sogar besser als SuperNight.','ISO möglichst niedrig halten; erst Licht, dann Nachtmodus, ISO zuletzt erhöhen.']},
-{id:'o360',b:'DJI',n:'Osmo 360 II',p:[{k:'D-Log M',lo:null,hi:null,c:'R',t:'Keine Dual-Werte belegt; ISO 100–51200.'}],tips:["Nacht: SuperNight 2.0 rauscht laut Mac Life sichtbar weniger, volle Rauschunterdrückung aber nur bei 30 fps.", "Computer Bild sah in dunklen Szenen weichere Motive und Artefakte; bewegte Motive brauchen genug Licht.", "Manuell: PRO-Modus aktivieren, Belichtung auf M, ISO und Verschluss frei wählen (ISO 100–51200).", "Testclip bei mehreren ISO-Werten aufnehmen, um die saubere Obergrenze zu finden."]}
+{
+"id": "a7s3",
+"b": "Sony",
+"n": "A7S III",
+"p": [
+{
+"k": "S-Log3",
+"lo": 640,
+"hi": 12800,
+"c": "G",
+"t": "Flexible ISO. In Cine EI sind die Basiswerte 800 / 12800. Abstand Low zu High: Faktor 20."
+},
+{
+"k": "S-Cinetone",
+"lo": 100,
+"hi": 2000,
+"c": "G"
+},
+{
+"k": "Ohne Bildprofil",
+"lo": 80,
+"hi": 1600,
+"c": "G"
+}
+],
+"tips": [
+"Bei 12800 ist das Bild deutlich sauberer als bei 8000–10000. Springe direkt auf 12800.",
+"Zu hell bei High Base: Blende schließen oder ND-Filter nutzen.",
+"Cine EI sperrt auf Basis-ISO; Flexible ISO fügt Gain hinzu und kostet Dynamik.",
+"High Base 12800 etwa +0,7 bis +1,3 EV reichlicher belichten (Praxisempfehlung)."
+]
+},
+{
+"id": "a74",
+"b": "Sony",
+"n": "A7 IV",
+"p": [
+{
+"k": "S-Log3",
+"lo": 800,
+"hi": 3200,
+"c": "G",
+"t": "Abstand Low zu High: Faktor 4 (nicht 20)."
+},
+{
+"k": "S-Cinetone",
+"lo": 125,
+"hi": 500,
+"c": "G"
+},
+{
+"k": "Ohne Bildprofil",
+"lo": 100,
+"hi": 400,
+"c": "G"
+},
+{
+"k": "HLG",
+"lo": 160,
+"hi": 640,
+"c": "G",
+"t": "HLG: 160 / 640 (Faktor 4 wie S-Log3 800 / 3200)."
+}
+],
+"tips": [
+"High Base 3200 ist nur 2 Blenden über Low Base; Zwischenwerte wie 2500 meiden.",
+"Bei Tageslicht auf 800 bleiben und mit ND belichten.",
+"Unter Low Base (ISO 160 oder 320 in S-Log3) sinkt das Rauschen nicht; die Lichter clippen früher."
+]
+},
+{
+"id": "a7v",
+"b": "Sony",
+"n": "A7 V",
+"p": [
+{
+"k": "S-Log3",
+"lo": 800,
+"hi": 8000,
+"c": "G",
+"t": "800 / 8000: durch Rauschtests bestätigt (deutlicher Rausch-Reset bei ISO 8000). Abstand Low zu High: Faktor 10. Bei 8000 etwa 1 Blende mehr Rauschen als bei 800."
+},
+{
+"k": "S-Cinetone",
+"lo": 125,
+"hi": 1250,
+"c": "G",
+"t": "Faktor 10 wie bei S-Log3 (125 / 1250); laut Praxistests bestätigt."
+},
+{
+"k": "Ohne Bildprofil",
+"lo": 100,
+"hi": 1000,
+"c": "G",
+"t": "Foto/Standard 100 / 1000 (Faktor 10); Foto mit elektronischem Verschluss."
+}
+],
+"tips": [
+"S-Log3 800/8000: Zwischenbereich meiden.",
+"Cinetone-Werte vor wichtigen Drehs per Testclip prüfen.",
+"High Base 8000 etwa +0,7 bis +1,3 EV reichlicher belichten: Schatten zeigen bei knapper Belichtung leichtes Farbrauschen (Praxisempfehlung)."
+]
+},
+{
+"id": "a7r5",
+"b": "Sony",
+"n": "A7R V",
+"p": [
+{
+"k": "S-Log3",
+"lo": 800,
+"hi": 2500,
+"c": "G",
+"t": "Umschaltpunkt messtechnisch bei ISO 2500 (Faktor etwa 3,1). ISO 3200 liegt schon über dem Umschaltpunkt und ist strittig."
+},
+{
+"k": "S-Cinetone",
+"lo": 125,
+"hi": 400,
+"c": "Y",
+"t": "Abgeleitet: Faktor 1,25 aus 100 / 320; nicht direkt gemessen."
+},
+{
+"k": "Ohne Bildprofil",
+"lo": 100,
+"hi": 320,
+"c": "G"
+}
+],
+"tips": [
+"Testclip bei 2500 und 3200 vergleichen und den saubereren Wert merken."
+]
+},
+{
+"id": "a7r6",
+"b": "Sony",
+"n": "A7R VI",
+"p": [
+{
+"k": "S-Log3 · Dual Gain an",
+"lo": null,
+"hi": null,
+"rng": "200–3200",
+"c": "G",
+"t": "CineD: Dual Gain (DG) an, aktiv bis 4K 30p Vollformat: ISO 200–3200 in S-Log3; 14 Blenden bei ISO 800 (SNR 2), 1–1,5 Blenden mehr Dynamik. Doppelter Rolling Shutter."
+},
+{
+"k": "S-Log3",
+"lo": 800,
+"hi": 12800,
+"c": "Y",
+"t": "Ohne Dual Gain (z. B. 8K, 4K 60p/120p): Basis ISO 800 (CineD, slashCAM). Menü deutet zweite native Stufe 12800 an; dort etwa 2 Blenden weniger Dynamik."
+},
+{
+"k": "S-Cinetone",
+"lo": null,
+"hi": null,
+"c": "R",
+"t": "Nicht belegt."
+},
+{
+"k": "Ohne Bildprofil",
+"lo": null,
+"hi": null,
+"rng": "100–400",
+"c": "Y",
+"t": "Dual Gain Shooting: erlaubter Bereich ISO 100–400, keine zwei Basiswerte."
+}
+],
+"tips": [
+"Dual Gain Output (parallele Auslesung zweier Verstärkungen) ist nicht dasselbe wie klassisches Dual Base ISO (zwei getrennte Stufen wie A7S III).",
+"Dual Gain Shooting: nur 4K bis 30p Vollformat, Verschluss max. 1/4000 s, mehr Stromverbrauch. Menü: Belichtung/Farbe › Belichtung › Dual Gain Shooting; standardmäßig aus.",
+"Für 8K und 4K 60p/120p gilt ISO 800 als Basis."
+]
+},
+{
+"id": "m4p",
+"b": "DJI",
+"n": "Mavic 4 Pro",
+"p": [
+{
+"k": "D-Log M",
+"lo": 100,
+"hi": 400,
+"c": "G"
+},
+{
+"k": "HLG / Normal",
+"lo": 100,
+"hi": 400,
+"c": "G"
+},
+{
+"k": "D-Log",
+"lo": 400,
+"hi": 1600,
+"c": "G"
+}
+],
+"tips": [
+"Fusion ist bei hochauflösenden Fotos (100/48/50 MP), Zeitlupe und vertikalem 2,7K-Video (48–60 fps) aus; dort schaltet die Kamera hart bei 400 bzw. 1600.",
+"Nacht: Hauptkamera, 4K 24/30p, f/2.0, 1/50–1/60 s, ISO 400–800 als Start, bis 1600 oder 3200 nur wenn nötig; Tele-Kameras enden bei ISO 3200.",
+"Videoaktiv sieht die Mavic 4 Pro nicht als Nachtdrohne: In D-Log wirkt ISO 1600 deutlich verrauscht. Ein Reddit-Test sah dagegen zwischen ISO 1250 und 1600 keinen Anstieg. Testclip empfohlen.",
+"Tageslicht: ISO 100, Verschluss ca. doppelte Bildrate, ND-Filter anpassen."
+]
+},
+{
+"id": "mini5",
+"b": "DJI",
+"n": "Mini 5 Pro",
+"p": [
+{
+"k": "D-Log M",
+"lo": 100,
+"hi": null,
+"c": "Y",
+"t": "ISO 100–3200 (Normal bis 12800, Zeitlupe Normal bis 6400). Natives ISO 100; Rauschen ab ISO 800 sichtbar. Dual Native ISO Fusion beworben, Umschaltpunkt unveröffentlicht."
+},
+{
+"k": "HLG",
+"lo": 100,
+"hi": null,
+"c": "Y",
+"t": "Gleiche Grenze wie D-Log M: ISO 100–3200 (DJI-Datenblatt)."
+}
+],
+"tips": [
+"D-Log M bei gutem Licht auf ISO 100 halten und mit ND-Filter belichten.",
+"14 Blenden gelten laut DJI für HDR-Video im Auto-Modus, nicht für Zeitlupe und 48-mm-Tele. Auto-ISO liefert laut Test mehr Dynamik als festes ISO.",
+"Bei Nacht ISO 800 als praktische Obergrenze ansetzen; Normal (bis 12800) ist bei wenig Licht oft die bessere Wahl."
+]
+},
+{
+"id": "air3s",
+"b": "DJI",
+"n": "Air 3S",
+"p": [
+{
+"k": "D-Log M",
+"lo": 100,
+"hi": null,
+"c": "Y",
+"t": "Natives ISO 100 (DJI-Empfehlung); D-Log M nur ISO 100–3200, Normal bis 12800. Zweite Stufe nicht dokumentiert."
+}
+],
+"tips": [
+"Weitwinkelkamera (1 Zoll) für fast alles nutzen; ISO 100 mit ND-Filtern halten.",
+"D-Log M endet bei ISO 3200, zwei Blenden früher als Normal; Log ist eine Gutlicht-Wahl."
+]
+},
+{
+"id": "avata2",
+"b": "DJI",
+"n": "Avata 2",
+"p": [
+{
+"k": "D-Log M",
+"lo": null,
+"hi": null,
+"c": "Y",
+"t": "1/1.3-Zoll-Sensor mit beworbenem Dual Native ISO; Werte nicht veröffentlicht. ISO 100–25600 laut DJI."
+}
+],
+"tips": [
+"ISO so niedrig wie möglich halten; ISO 100 mit ND-Filter bei Tageslicht."
+]
+},
+{
+"id": "p4",
+"b": "DJI",
+"n": "Osmo Pocket 4",
+"p": [
+{
+"k": "D-Log",
+"lo": 400,
+"hi": null,
+"c": "G",
+"t": "Natives ISO 400; ISO 800 praktisch rauschfrei (eigene Erfahrung). Video-ISO 50–12800, Low-Light 50–25600; ab ISO 1600 Detailverluste."
+}
+],
+"tips": [
+"ISO 400–800 sind in D-Log die sichere Zone; ab ISO 1600 Detailverluste.",
+"Video-ISO 50–12800, im Low-Light-Modus 50–25600; Rec.709 beginnt bei ISO 50.",
+"Leicht heller belichten (etwa +1 EV) senkt das Rauschen in den Schatten."
+]
+},
+{
+"id": "p4p",
+"b": "DJI",
+"n": "Osmo Pocket 4P",
+"p": [
+{
+"k": "D-Log2",
+"lo": 1600,
+"hi": null,
+"c": "Y",
+"t": "Weitwinkel 20 mm, LOFIC, 17 Blenden. Video-ISO 100–25600, Low-Light 100–51200. CineD nennt natives ISO 1600, PetaPixel Basis 100. Widerspruch; Testclip empfohlen."
+},
+{
+"k": "D-Log",
+"lo": 400,
+"hi": null,
+"c": "G",
+"t": "Tele 60 mm: natives ISO 400 laut CineD; Video-ISO 50–12800 (Low-Light bis 25600), D-Log ab 400."
+}
+],
+"tips": [
+"Weitwinkel: ISO 1600 in D-Log2; Auto-ISO startet in D-Log2 bei 400 (Firmware v01.02.11.49 vom 09.11.2026).",
+"Video-ISO: Weitwinkel 100–25600, Tele 50–12800. Der Low-Light-Video-Modus erreicht am Weitwinkel ISO 51200 (4K/1080p, 24/25/30 fps).",
+"Nachtmodus: max. 30 fps, kein D-Log, D-Log2 oder HDR; Videoaktiv bewertet Lowlight mit „sehr gut“.",
+"Bei hellem Kontrast zeigte ISO 1600 laut Freewell mehr Schattenrauschen als ISO 100/400. Niedriges ISO ist die Gutlicht-Wahl.",
+"Die Umschaltung zwischen Kameras ist in D-Log2 gesperrt; für das Tele erst im Menü auf D-Log wechseln (Basis dann 400)."
+]
+},
+{
+"id": "a5p",
+"b": "DJI",
+"n": "Osmo Action 5 Pro",
+"p": [
+{
+"k": "D-Log M",
+"lo": null,
+"hi": null,
+"ok": 800,
+"c": "G",
+"t": "ISO 800 in D-Log M unkritisch (eigene Erfahrung). Natives ISO nicht veröffentlicht. Nachttauglich: ISO 100–51200 wählbar; DJI empfiehlt für Nacht manuell ISO 100–12800 bei mind. 1/200 s."
+}
+],
+"tips": [
+"Video-ISO 100–51200 (Foto bis 25600) laut DJI-Datenblatt; für Nacht empfiehlt DJI manuell ISO 100–12800.",
+"SuperNight: 4K/2,7K/1080p mit 24–60 fps laut DJI-Datenblatt; ein Nutzerhinweis meldet in 4K nur bis 30 fps und spürbare Erwärmung (unbestätigt).",
+"Mit elektronischer Stabilisierung mindestens 1/100 bis 1/200 s, sonst Wackel-Ghosting.",
+"PCMag sieht D-Log M bei wenig Licht teils besser als SuperNight."
+]
+},
+{
+"id": "o360",
+"b": "DJI",
+"n": "Osmo 360 II",
+"p": [
+{
+"k": "D-Log M",
+"lo": null,
+"hi": null,
+"c": "R",
+"t": "Keine Dual-Werte belegt; ISO 100–51200. Dynamik: D-Log M 13,5 Blenden, Normal/HDR 14,5 Blenden."
+}
+],
+"tips": [
+"Nacht: SuperNight 2.0 rauscht laut Mac Life sichtbar weniger, volle Rauschunterdrückung aber nur bei 30 fps.",
+"Computer Bild sah in dunklen Szenen weichere Motive und Artefakte; bewegte Motive brauchen genug Licht.",
+"Manuell: PRO-Modus aktivieren, Belichtung auf M, ISO und Verschluss frei wählen (ISO 100–51200).",
+"Testclip bei mehreren ISO-Werten aufnehmen, um die saubere Obergrenze zu finden.",
+"Dynamik: D-Log M 13,5 Blenden; im Normal/HDR-Modus 14,5 Blenden (sensorseitige HDR-Verrechnung)."
+]
+}
 ];
 const TIPS={
-'Sony – allgemein':['Exakt auf Low- oder High-Base belichten; der Bereich dazwischen ist am rauschigsten (A7S III: 800–10000 meiden, ab 12800 sauberer).','In S-Log3 etwas heller belichten (ETTR, etwa +1 bis +2 EV, mit Zebra prüfen) und im Schnitt zurückziehen.','Cine EI sperrt auf die Basis-ISO; EI ändert nur die Monitoransicht. Flexible ISO fügt Gain hinzu und kostet Dynamik.','Bei der A7S III liegt die Basis in Flexible ISO bei 640, in Cine EI bei 800: eine Blende Unterschied.','Cine EI Quick wechselt je nach EI automatisch zwischen Low und High Base.','Zu hell bei High Base: Blende schließen oder ND-Filter, nicht ISO senken.'],
-'DJI – allgemein':['Verschlusszeit etwa doppelte Bildrate (1/50 bei 24/25p, 1/60 bei 30p, 1/120 bei 60p).','Tageslicht: ISO 100 halten und mit ND belichten (ND64 Sonne, ND32 teils sonnig, ND16 leicht bedeckt, ND8 stark bedeckt).','D-Log M nur, wenn du gradest; Normal mit guter Belichtung schlägt schlecht gegradetes Log.','Auf dem Display wirkt Log flau: Histogramm und Überbelichtungswarnung nutzen.','Lichter schützen, Schatten lassen sich anheben.','Offizielle D-Log-M-zu-Rec.709-LUTs von DJI als Startpunkt nutzen.'],
-'Multicam Sony + DJI':['Profil, Basis-ISO und Verschlusszeit je Kamera notieren und gleich belichten.','Bei Mischlicht Weißabgleich fix einstellen, nicht Auto.']
+"Sony – allgemein": [
+"Exakt auf Low- oder High-Base belichten; der Bereich dazwischen ist am rauschigsten (A7S III: 800–10000 meiden, ab 12800 sauberer).",
+"In S-Log3 etwas heller belichten (ETTR, etwa +1 bis +2 EV, mit Zebra prüfen) und im Schnitt zurückziehen.",
+"Cine EI sperrt auf die Basis-ISO; EI ändert nur die Monitoransicht. Flexible ISO fügt Gain hinzu und kostet Dynamik.",
+"Bei der A7S III liegt die Basis in Flexible ISO bei 640, in Cine EI bei 800: eine Blende Unterschied.",
+"Cine EI Quick wechselt je nach EI automatisch zwischen Low und High Base.",
+"Zu hell bei High Base: Blende schließen oder ND-Filter, nicht ISO senken.",
+"Faktoren zwischen Low und High Base: A7S III 20, A7 IV 4, A7 V 10, A7R V etwa 3,1.",
+"Unter Low Base (z. B. ISO 160/320 in S-Log3) sinkt das Rauschen nicht; die Lichter clippen früher."
+],
+"DJI – allgemein": [
+"Verschlusszeit etwa doppelte Bildrate (1/50 bei 24/25p, 1/60 bei 30p, 1/120 bei 60p).",
+"Tageslicht: ISO 100 halten und mit ND belichten (ND64 Sonne, ND32 teils sonnig, ND16 leicht bedeckt, ND8 stark bedeckt).",
+"D-Log M nur, wenn du gradest; Normal mit guter Belichtung schlägt schlecht gegradetes Log.",
+"Auf dem Display wirkt Log flau: Histogramm und Überbelichtungswarnung nutzen.",
+"Lichter schützen, Schatten lassen sich anheben.",
+"Offizielle D-Log-M-zu-Rec.709-LUTs von DJI als Startpunkt nutzen.",
+"Verschluss und Stabilisierung: Ohne EIS (Sony, Mavic 4 Pro, Pocket-Gimbal) gilt die 180-Grad-Regel (1/50 s bei 25 fps). Mit EIS/RockSteady (Action 5 Pro, Avata 2, Osmo 360 II) besser 1/100 bis 1/200 s, auch auf Kosten von höherem ISO. DJI nennt ≥ 1/200 s für Nacht bei der Action-Serie; für Avata 2 und Osmo 360 II ist das eine Praxisregel."
+],
+"Multicam Sony + DJI": [
+"Profil, Basis-ISO und Verschlusszeit je Kamera notieren und gleich belichten.",
+"Bei Mischlicht Weißabgleich fix einstellen, nicht Auto."
+]
 };
-
 const NIGHT=[
-{g:'DJI',n:'Osmo Action 5 Pro',c:'G',mode:'SuperNight',log:'Nein, nur Normal 8 Bit',fps:'bis 60 fps (25 fps möglich)',v:'D-Log M: ISO 800 unkritisch (eigene Erfahrung). DJI: Modus M, ISO 100–12800, Verschluss mindestens 1/200 s, „EIS-Priorität bei wenig Licht“ an. PCMag sieht D-Log M bei wenig Licht teils sogar besser als SuperNight.'},
-{g:'DJI',n:'Osmo Pocket 4P',c:'Y',mode:'Low-Light-Video',log:'Nein (kein D-Log, D-Log2 oder HDR)',fps:'24 / 25 / 30 fps',v:'ISO bis 51200 (Weitwinkel) bzw. 25600 (Tele). Bei 25 fps Verschluss 1/50 s. Optimale Werte nicht veröffentlicht. Freewell: Der Nachtmodus glättet Details weg; Log plus Rauschminderung im Schnitt ist die Alternative.'},
-{g:'DJI',n:'Osmo Pocket 4',c:'Y',mode:'Low-Light-Modus',log:'Nein (Farbwahl fehlt in Low-Light)',fps:'–',v:'Manuell: 4K, 25 fps, 1/50 s, ISO höchstens 1600 (Praxistipp Xtramp). Reihenfolge nach DJI: Licht, Framerate und Verschluss, Weißabgleich sperren, ISO zuletzt.'},
-{g:'DJI',n:'Osmo 360 II',c:'Y',mode:'SuperNight 2.0',log:'Einzelobjektiv: nur Standard 10 Bit',fps:'Panorama 24/25/30 fps, Einzelobjektiv 25/30 fps',v:'Start: 8K/30 an beleuchteter Straße. Volle Rauschunterdrückung laut Mac Life nur bei 30 fps. Manuell: ISO 100–800 mit Verschluss gleich Bildrate.'},
-{g:'DJI',n:'Mavic 4 Pro',c:'Y',mode:'Kein Nachtmodus belegt',log:'D-Log M möglich, aber Schattenrauschen',fps:'4K 24/30 fps',v:'Hauptkamera, f/2.0, 1/50–1/60 s, ISO 400–800, nur wenn nötig 1600–3200; HLG oder Normal. Videoaktiv: keine Nachtdrohne.'},
-{g:'DJI',n:'Mini 5 Pro',c:'Y',mode:'Kein Nachtmodus belegt',log:'D-Log M bis ISO 3200',fps:'–',v:'Rauschen ab ISO 800 sichtbar, ISO 3200 weich. Bei wenig Licht eher Normal (bis ISO 12800).'},
-{g:'DJI',n:'Air 3S',c:'Y',mode:'Kein Nachtmodus belegt',log:'D-Log M bis ISO 3200',fps:'–',v:'Normal bis ISO 12800, D-Log M bis 3200. Nachtwerte nicht belegt.'},
-{g:'DJI',n:'Avata 2',c:'R',mode:'Nicht belegt',log:'–',fps:'–',v:'ISO 100–25600; keine Nachtempfehlung gefunden.'},
-{g:'Sony',n:'A7S III',c:'G',mode:'Kein Nachtmodus: High Base nutzen',log:'S-Log3 voll nutzbar',fps:'frei',v:'ISO 12800 (High Base). Cine EI: 800 / 12800.'},
-{g:'Sony',n:'A7 IV',c:'G',mode:'Kein Nachtmodus: High Base nutzen',log:'S-Log3 voll nutzbar',fps:'frei',v:'ISO 3200 (S-Log3), S-Cinetone 500.'},
-{g:'Sony',n:'A7 V',c:'G',mode:'Kein Nachtmodus: High Base nutzen',log:'S-Log3 voll nutzbar',fps:'frei',v:'ISO 8000 (S-Log3); Sony nennt offiziell nur 800 als Basis.'},
-{g:'Sony',n:'A7R V',c:'Y',mode:'Kein Nachtmodus: High Base nutzen',log:'S-Log3 voll nutzbar',fps:'frei',v:'ISO 2500 (ggf. 3200) in S-Log3; S-Cinetone ca. 400 (abgeleitet).'},
-{g:'Sony',n:'A7R VI',c:'Y',mode:'Kein Nachtmodus',log:'S-Log3 voll nutzbar',fps:'Dual Gain nur 4K ≤ 60p',v:'Kein gesicherter High Base; Dual Gain Shooting (ISO 100–400) prüfen.'}];
-
+{
+"g": "DJI",
+"n": "Osmo Action 5 Pro",
+"c": "G",
+"mode": "SuperNight",
+"log": "Nein, nur Normal 8 Bit",
+"fps": "4K bis 60 fps laut DJI-Datenblatt (Nutzerhinweis: 4K nur ≤ 30 fps, unbestätigt)",
+"v": "D-Log M: ISO 800 unkritisch (eigene Erfahrung). DJI: Modus M, ISO 100–12800, Verschluss mindestens 1/200 s, „EIS-Priorität bei wenig Licht“ an. PCMag sieht D-Log M bei wenig Licht teils sogar besser als SuperNight."
+},
+{
+"g": "DJI",
+"n": "Osmo Pocket 4P",
+"c": "Y",
+"mode": "Low-Light-Video",
+"log": "Nein (kein D-Log, D-Log2 oder HDR)",
+"fps": "24 / 25 / 30 fps",
+"v": "Low-Light ISO 100–51200 (Weitwinkel), Tele bis 25600. Bei 25 fps Verschluss 1/50 s. Optimale Werte unveröffentlicht; Log plus Rauschminderung im Schnitt ist die Alternative."
+},
+{
+"g": "DJI",
+"n": "Osmo Pocket 4",
+"c": "Y",
+"mode": "Low-Light-Modus",
+"log": "Nein (Farbwahl fehlt in Low-Light)",
+"fps": "–",
+"v": "Manuell: 4K, 25 fps, 1/50 s, ISO höchstens 1600 (Praxistipp Xtramp). Reihenfolge nach DJI: Licht, Framerate und Verschluss, Weißabgleich sperren, ISO zuletzt."
+},
+{
+"g": "DJI",
+"n": "Osmo 360 II",
+"c": "Y",
+"mode": "SuperNight 2.0",
+"log": "Einzelobjektiv: nur Standard 10 Bit",
+"fps": "Panorama 24/25/30 fps, Einzelobjektiv 25/30 fps",
+"v": "Start: 8K/30 an beleuchteter Straße. Volle Rauschunterdrückung laut Mac Life nur bei 30 fps. Manuell: ISO 100–800 mit Verschluss gleich Bildrate."
+},
+{
+"g": "DJI",
+"n": "Mavic 4 Pro",
+"c": "Y",
+"mode": "Kein Nachtmodus belegt",
+"log": "D-Log M möglich, aber Schattenrauschen",
+"fps": "4K 24/30 fps",
+"v": "Hauptkamera, f/2.0, 1/50–1/60 s, ISO 400–800, nur wenn nötig 1600–3200; HLG oder Normal. Videoaktiv: keine Nachtdrohne."
+},
+{
+"g": "DJI",
+"n": "Mini 5 Pro",
+"c": "Y",
+"mode": "Kein Nachtmodus belegt",
+"log": "D-Log M bis ISO 3200",
+"fps": "–",
+"v": "D-Log M/HLG bis ISO 3200, Rauschen ab ISO 800 sichtbar; Normal bis ISO 12800 meist besser bei wenig Licht."
+},
+{
+"g": "DJI",
+"n": "Air 3S",
+"c": "Y",
+"mode": "Kein Nachtmodus belegt",
+"log": "D-Log M bis ISO 3200",
+"fps": "–",
+"v": "Normal bis ISO 12800, D-Log M bis 3200. Nachtwerte nicht belegt."
+},
+{
+"g": "DJI",
+"n": "Avata 2",
+"c": "R",
+"mode": "Nicht belegt",
+"log": "–",
+"fps": "–",
+"v": "ISO 100–25600; keine Nachtempfehlung gefunden."
+},
+{
+"g": "Sony",
+"n": "A7S III",
+"c": "G",
+"mode": "Kein Nachtmodus: High Base nutzen",
+"log": "S-Log3 voll nutzbar",
+"fps": "frei",
+"v": "ISO 12800 (High Base). Cine EI: 800 / 12800."
+},
+{
+"g": "Sony",
+"n": "A7 IV",
+"c": "G",
+"mode": "Kein Nachtmodus: High Base nutzen",
+"log": "S-Log3 voll nutzbar",
+"fps": "frei",
+"v": "ISO 3200 (S-Log3), S-Cinetone 500."
+},
+{
+"g": "Sony",
+"n": "A7 V",
+"c": "G",
+"mode": "Kein Nachtmodus: High Base nutzen",
+"log": "S-Log3 voll nutzbar",
+"fps": "frei",
+"v": "ISO 8000 (S-Log3); Sony nennt offiziell nur 800 als Basis."
+},
+{
+"g": "Sony",
+"n": "A7R V",
+"c": "Y",
+"mode": "Kein Nachtmodus: High Base nutzen",
+"log": "S-Log3 voll nutzbar",
+"fps": "frei",
+"v": "ISO 2500 (ggf. 3200) in S-Log3; S-Cinetone ca. 400 (abgeleitet)."
+},
+{
+"g": "Sony",
+"n": "A7R VI",
+"c": "Y",
+"mode": "Kein Nachtmodus",
+"log": "S-Log3 voll nutzbar",
+"fps": "Dual Gain nur bis 4K 30p",
+"v": "Dual Gain an: ISO 200–3200 in S-Log3. High Base 12800 laut Menü, ca. 2 Blenden schwächer."
+}
+];
 const $=id=>document.getElementById(id);
 const MIN=50,MAX=51200,L=x=>Math.log2(x/MIN)/Math.log2(MAX/MIN)*100;
 function tab(n){[1,2,3,4].forEach(i=>$('s'+i).hidden=i!==n);document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));window.scrollTo({top:0,behavior:'smooth'})}
@@ -173,7 +617,7 @@ function renderCam(){const c=C.find(x=>x.id===cur);if(!c.p[pi])pi=0;const p=c.p[
  const lo=p.rng?p.rng:(p.lo||(p.ok?'≤'+p.ok:'–')),loE=p.rng?'erlaubter Bereich':(p.lo?'erste Stufe':(p.ok?'unkritisch (Praxis)':'')),hiE=p.hi?'zweite Stufe':'nicht belegt';
  $('camOut').innerHTML=`<div class="card"><h2>${c.b} ${c.n}</h2><div class="sub">${c.p.length} Profil${c.p.length>1?'e':''} mit ISO-Daten</div>
  <div class="ptabs">${c.p.map((q,i)=>`<button class="${i===pi?'on':''}" onclick="pi=${i};renderCam()"><span class="pd d-${q.c}"></span>${q.k}</button>`).join('')}</div>
- <div class="nums"><div class="num"><span>Low Base</span><b>${lo}</b><em>${loE}</em></div><div class="num"><span>High Base</span><b>${p.hi||'–'}</b><em>${hiE}</em></div></div>
+ <div class="nums"><div class="num"><span>${p.rng?'ISO-Bereich':'Low Base'}</span><b>${lo}</b><em>${loE}</em></div>${p.rng?'':`<div class="num"><span>High Base</span><b>${p.hi||'–'}</b><em>${hiE}</em></div>`}</div>
  <div class="status ${p.c}"><b>${lbl[p.c]}</b>${p.t?' · '+p.t:''}</div>${gauge(p)}
  <h3>Tipps für ${c.n}</h3><ul class="tips">${c.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
 let prof='S-Log3';const profs=[...new Set(C.flatMap(c=>c.p.map(p=>p.k)))];
